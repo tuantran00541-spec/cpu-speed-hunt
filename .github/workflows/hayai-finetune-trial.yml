@@ -29,6 +29,14 @@ on:
         description: "weight of the FFT-magnitude relative-L1 loss term (round 3; calibrated default 0.5)"
         type: number
         default: 0.5
+      lr:
+        description: "initial LR for the cosine schedule (ft2 annealed to 1e-5; low-LR leg C2 uses 3e-05)"
+        type: number
+        default: 0.0003
+      lr_min:
+        description: "final LR for the cosine schedule"
+        type: number
+        default: 0.00001
       resume:
         description: "checkpoint .pt to resume from, e.g. train/ft2_step4000.pt (empty = fresh from fused ONNX; resume leg writes runs/ft3)"
         type: string
@@ -83,11 +91,13 @@ jobs:
             echo "resume leg from ${{ inputs.resume }} -> runs/ft3"
             python train/train.py --data train/data --steps ${{ inputs.steps }} --batch 1 --crop 512 \
               --resume ${{ inputs.resume }} --w-fft ${{ inputs.w_fft }} \
+              --lr ${{ inputs.lr }} --lr-min ${{ inputs.lr_min }} \
               --threads 2 --log-every 20 --save-every 100 --out runs/ft3
           else
             python train/train.py --data train/data --steps ${{ inputs.steps }} --batch 1 --crop 512 \
               --init onnx --allow-fused-init --onnx train/hayai_inpaint_nano_512.onnx \
               --w-fft ${{ inputs.w_fft }} \
+              --lr ${{ inputs.lr }} --lr-min ${{ inputs.lr_min }} \
               --threads 2 --log-every 20 --save-every 100 --out runs/ft1
           fi
 
