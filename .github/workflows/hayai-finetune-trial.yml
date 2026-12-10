@@ -1,0 +1,78 @@
+name: Hayai fine-tune trial
+
+# Trial fine-tune of Hayai Inpaint Nano (Apache-2.0) on CPU.
+# Init weights come from the BN-folded ONNX file (pure protobuf, no pickle).
+# Recipe (verified on VM): AdamW lr 3e-4 -> 1e-5 cosine, EMA 0.995,
+# loss L1 hole/valid + Haar wavelet L1 + Scharr edge L1. NO GAN/perceptual.
+# ALWAYS 2 threads (4 threads thrash on this workload).
+# Manual dispatch only; never runs on push/PR.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "smoke = synthetic 256 (20 steps) + real data 512 (10 steps); finetune = real data 512"
+        type: choice
+        options: [smoke, finetune]
+        default: smoke
+      steps:
+        description: "fine-tune steps (smoke mode ignores this)"
+        type: number
+        default: 300
+
+env:
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: hayai-finetune-trial
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps (torch CPU-only)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy pillow onnx
+          python -c "import torch; print('torch', torch.__version__, 'threads', torch.get_num_threads())"
+          ls train/data/*.png | wc -l
+          ls train/data_smoke/*.png | wc -l
+
+      - name: Smoke — synthetic @256, 20 steps
+        if: inputs.mode == 'smoke'
+        run: |
+          python train/train.py --synthetic 64 --steps 20 --batch 1 --crop 256 \
+            --init onnx --allow-fused-init --onnx train/hayai_inpaint_nano_512.onnx \
+            --threads 2 --log-every 5 --save-every 20 --out runs/smoke_synth
+
+      - name: Smoke — real data @512, 10 steps
+        if: inputs.mode == 'smoke'
+        run: |
+          python train/train.py --data train/data --steps 10 --batch 1 --crop 512 \
+            --init onnx --allow-fused-init --onnx train/hayai_inpaint_nano_512.onnx \
+            --threads 2 --log-every 5 --save-every 10 --out runs/smoke_data
+
+      - name: Fine-tune — real data @512
+        if: inputs.mode == 'finetune'
+        run: |
+          python train/train.py --data train/data --steps ${{ inputs.steps }} --batch 1 --crop 512 \
+            --init onnx --allow-fused-init --onnx train/hayai_inpaint_nano_512.onnx \
+            --threads 2 --log-every 20 --save-every 100 --out runs/ft1
+
+      - name: Upload checkpoints + logs
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hayai-${{ inputs.mode }}-${{ github.run_id }}
+          path: runs/
+          retention-days: 30

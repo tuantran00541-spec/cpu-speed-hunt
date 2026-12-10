@@ -1,0 +1,1022 @@
+{
+ "info": {
+  "count": 32,
+  "size": 256,
+  "seed": 20261210,
+  "screentone_share_synth": 0.6,
+  "real_share": 0.375,
+  "synth_bg_plan": {
+   "screentone": 12,
+   "flat_white": 2,
+   "gradient": 2,
+   "busy": 2,
+   "flat_black": 1,
+   "photo_like": 1
+  },
+  "art_glob": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch*/*-clean*.png",
+  "note": "TRIAL dataset: synthetic + previously-cleaned chapter art only. NOT Manga109/AnimeText. Results indicate direction only, not production numbers."
+ },
+ "samples": [
+  {
+   "id": "0000",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch6/zoom-slice021-mid-clean.png",
+    "crop": [
+     559,
+     77,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "MEANWHILE IN THE CAPITAL"
+    ],
+    "size": 19,
+    "dilate": 3
+   },
+   "hole_frac": 0.0507,
+   "hole_px": 3321,
+   "art_stats": {
+    "dark_frac": 0.4194,
+    "grad_mean": 22.45
+   },
+   "files": {
+    "gt": "0000_gt.png",
+    "mask": "0000_mask.png",
+    "input": "0000_input.png"
+   }
+  },
+  {
+   "id": "0001",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch1/e38-clean-b.png",
+    "crop": [
+     303,
+     243,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "vertical",
+    "box": [
+     61,
+     31,
+     81,
+     208
+    ]
+   },
+   "hole_frac": 0.2609,
+   "hole_px": 17098,
+   "art_stats": {
+    "dark_frac": 0.2253,
+    "grad_mean": 101.43
+   },
+   "files": {
+    "gt": "0001_gt.png",
+    "mask": "0001_mask.png",
+    "input": "0001_input.png"
+   }
+  },
+  {
+   "id": "0002",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch1/e27-clean-b.png",
+    "crop": [
+     544,
+     970,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 16
+   },
+   "hole_frac": 0.1546,
+   "hole_px": 10130,
+   "art_stats": {
+    "dark_frac": 0.0145,
+    "grad_mean": 19.29
+   },
+   "files": {
+    "gt": "0002_gt.png",
+    "mask": "0002_mask.png",
+    "input": "0002_input.png"
+   }
+  },
+  {
+   "id": "0003",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch1/p03-clean-b.png",
+    "crop": [
+     36,
+     296,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     63,
+     45,
+     143,
+     155
+    ]
+   },
+   "hole_frac": 0.2773,
+   "hole_px": 18176,
+   "art_stats": {
+    "dark_frac": 0.6912,
+    "grad_mean": 82.69
+   },
+   "files": {
+    "gt": "0003_gt.png",
+    "mask": "0003_mask.png",
+    "input": "0003_input.png"
+   }
+  },
+  {
+   "id": "0004",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch1/e42-clean-b.png",
+    "crop": [
+     420,
+     29,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 13
+   },
+   "hole_frac": 0.1029,
+   "hole_px": 6742,
+   "art_stats": {
+    "dark_frac": 0.0253,
+    "grad_mean": 46.55
+   },
+   "files": {
+    "gt": "0004_gt.png",
+    "mask": "0004_mask.png",
+    "input": "0004_input.png"
+   }
+  },
+  {
+   "id": "0005",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch1/e45-clean-b.png",
+    "crop": [
+     414,
+     966,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "WHAT ARE YOU DOING HERE",
+     "THE DARK LORD HAS AWAKENED"
+    ],
+    "size": 14,
+    "dilate": 2
+   },
+   "hole_frac": 0.0802,
+   "hole_px": 5255,
+   "art_stats": {
+    "dark_frac": 0.1852,
+    "grad_mean": 12.6
+   },
+   "files": {
+    "gt": "0005_gt.png",
+    "mask": "0005_mask.png",
+    "input": "0005_input.png"
+   }
+  },
+  {
+   "id": "0006",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch1/e35-clean-a.png",
+    "crop": [
+     310,
+     374,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "vertical",
+    "box": [
+     150,
+     117,
+     68,
+     121
+    ]
+   },
+   "hole_frac": 0.126,
+   "hole_px": 8258,
+   "art_stats": {
+    "dark_frac": 0.0,
+    "grad_mean": 0.01
+   },
+   "files": {
+    "gt": "0006_gt.png",
+    "mask": "0006_mask.png",
+    "input": "0006_input.png"
+   }
+  },
+  {
+   "id": "0007",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch1/e23-clean.png",
+    "crop": [
+     292,
+     858,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 20
+   },
+   "hole_frac": 0.1292,
+   "hole_px": 8465,
+   "art_stats": {
+    "dark_frac": 0.0,
+    "grad_mean": 0.15
+   },
+   "files": {
+    "gt": "0007_gt.png",
+    "mask": "0007_mask.png",
+    "input": "0007_input.png"
+   }
+  },
+  {
+   "id": "0008",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch4/zoom-slice35-clean.png",
+    "crop": [
+     649,
+     57,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     67,
+     82,
+     157,
+     95
+    ]
+   },
+   "hole_frac": 0.1967,
+   "hole_px": 12891,
+   "art_stats": {
+    "dark_frac": 1.0,
+    "grad_mean": 4.12
+   },
+   "files": {
+    "gt": "0008_gt.png",
+    "mask": "0008_mask.png",
+    "input": "0008_input.png"
+   }
+  },
+  {
+   "id": "0009",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch1/e28-clean-a.png",
+    "crop": [
+     408,
+     593,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 6
+   },
+   "hole_frac": 0.1714,
+   "hole_px": 11232,
+   "art_stats": {
+    "dark_frac": 0.0,
+    "grad_mean": 0.0
+   },
+   "files": {
+    "gt": "0009_gt.png",
+    "mask": "0009_mask.png",
+    "input": "0009_input.png"
+   }
+  },
+  {
+   "id": "0010",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch4/zoom-slice35-clean.png",
+    "crop": [
+     109,
+     70,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "MEANWHILE IN THE CAPITAL",
+     "FOX JUMPS OVER"
+    ],
+    "size": 37,
+    "dilate": 7
+   },
+   "hole_frac": 0.2875,
+   "hole_px": 18842,
+   "art_stats": {
+    "dark_frac": 1.0,
+    "grad_mean": 2.65
+   },
+   "files": {
+    "gt": "0010_gt.png",
+    "mask": "0010_mask.png",
+    "input": "0010_input.png"
+   }
+  },
+  {
+   "id": "0011",
+   "size": 256,
+   "source": {
+    "kind": "real_art",
+    "file": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch1/e54-clean.png",
+    "crop": [
+     470,
+     674,
+     256,
+     256
+    ]
+   },
+   "bg_type": "real_art",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "RUN FOR IT"
+    ],
+    "size": 36,
+    "dilate": 3
+   },
+   "hole_frac": 0.0715,
+   "hole_px": 4684,
+   "art_stats": {
+    "dark_frac": 0.8768,
+    "grad_mean": 59.47
+   },
+   "files": {
+    "gt": "0011_gt.png",
+    "mask": "0011_mask.png",
+    "input": "0011_input.png"
+   }
+  },
+  {
+   "id": "0012",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_flat_white",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "flat_white",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "roundrect",
+    "box": [
+     109,
+     75,
+     118,
+     79
+    ]
+   },
+   "hole_frac": 0.147,
+   "hole_px": 9633,
+   "art_stats": {
+    "dark_frac": 0.0,
+    "grad_mean": 0.0
+   },
+   "files": {
+    "gt": "0012_gt.png",
+    "mask": "0012_mask.png",
+    "input": "0012_input.png"
+   }
+  },
+  {
+   "id": "0013",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_gradient",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "gradient",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "vertical",
+    "box": [
+     60,
+     40,
+     74,
+     168
+    ]
+   },
+   "hole_frac": 0.1931,
+   "hole_px": 12655,
+   "art_stats": {
+    "dark_frac": 0.0,
+    "grad_mean": 1.26
+   },
+   "files": {
+    "gt": "0013_gt.png",
+    "mask": "0013_mask.png",
+    "input": "0013_input.png"
+   }
+  },
+  {
+   "id": "0014",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_flat_white",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "flat_white",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 6
+   },
+   "hole_frac": 0.036,
+   "hole_px": 2360,
+   "art_stats": {
+    "dark_frac": 0.0,
+    "grad_mean": 0.0
+   },
+   "files": {
+    "gt": "0014_gt.png",
+    "mask": "0014_mask.png",
+    "input": "0014_input.png"
+   }
+  },
+  {
+   "id": "0015",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE LINE WAS BROKEN",
+     "MEANWHILE IN THE CAPITAL",
+     "MEANWHILE IN THE CAPITAL"
+    ],
+    "size": 18,
+    "dilate": 2
+   },
+   "hole_frac": 0.1533,
+   "hole_px": 10045,
+   "art_stats": {
+    "dark_frac": 0.3036,
+    "grad_mean": 239.94
+   },
+   "files": {
+    "gt": "0015_gt.png",
+    "mask": "0015_mask.png",
+    "input": "0015_input.png"
+   }
+  },
+  {
+   "id": "0016",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_gradient",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "gradient",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     36,
+     59,
+     192,
+     51
+    ]
+   },
+   "hole_frac": 0.1524,
+   "hole_px": 9988,
+   "art_stats": {
+    "dark_frac": 0.0,
+    "grad_mean": 1.26
+   },
+   "files": {
+    "gt": "0016_gt.png",
+    "mask": "0016_mask.png",
+    "input": "0016_input.png"
+   }
+  },
+  {
+   "id": "0017",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "tight_glyph",
+   "mask_info": {
+    "lines": [
+     "THE QUICK BROWN"
+    ],
+    "size": 30,
+    "dilate": 0
+   },
+   "hole_frac": 0.031,
+   "hole_px": 2034,
+   "art_stats": {
+    "dark_frac": 0.2671,
+    "grad_mean": 364.88
+   },
+   "files": {
+    "gt": "0017_gt.png",
+    "mask": "0017_mask.png",
+    "input": "0017_input.png"
+   }
+  },
+  {
+   "id": "0018",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     39,
+     88,
+     202,
+     50
+    ]
+   },
+   "hole_frac": 0.1559,
+   "hole_px": 10217,
+   "art_stats": {
+    "dark_frac": 0.3615,
+    "grad_mean": 443.71
+   },
+   "files": {
+    "gt": "0018_gt.png",
+    "mask": "0018_mask.png",
+    "input": "0018_input.png"
+   }
+  },
+  {
+   "id": "0019",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "tight_glyph",
+   "mask_info": {
+    "lines": [
+     "SHE STOOD THERE THREE DAYS",
+     "WHAT ARE YOU DOING HERE"
+    ],
+    "size": 27,
+    "dilate": 0
+   },
+   "hole_frac": 0.066,
+   "hole_px": 4328,
+   "art_stats": {
+    "dark_frac": 0.2379,
+    "grad_mean": 359.12
+   },
+   "files": {
+    "gt": "0019_gt.png",
+    "mask": "0019_mask.png",
+    "input": "0019_input.png"
+   }
+  },
+  {
+   "id": "0020",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 7
+   },
+   "hole_frac": 0.1718,
+   "hole_px": 11257,
+   "art_stats": {
+    "dark_frac": 0.2098,
+    "grad_mean": 272.03
+   },
+   "files": {
+    "gt": "0020_gt.png",
+    "mask": "0020_mask.png",
+    "input": "0020_input.png"
+   }
+  },
+  {
+   "id": "0021",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE DARK LORD HAS AWAKENED",
+     "THE QUICK BROWN",
+     "THE DARK LORD HAS AWAKENED"
+    ],
+    "size": 10,
+    "dilate": 3
+   },
+   "hole_frac": 0.0883,
+   "hole_px": 5784,
+   "art_stats": {
+    "dark_frac": 0.3122,
+    "grad_mean": 81.89
+   },
+   "files": {
+    "gt": "0021_gt.png",
+    "mask": "0021_mask.png",
+    "input": "0021_input.png"
+   }
+  },
+  {
+   "id": "0022",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     23,
+     26,
+     102,
+     184
+    ]
+   },
+   "hole_frac": 0.2397,
+   "hole_px": 15711,
+   "art_stats": {
+    "dark_frac": 0.1108,
+    "grad_mean": 340.73
+   },
+   "files": {
+    "gt": "0022_gt.png",
+    "mask": "0022_mask.png",
+    "input": "0022_input.png"
+   }
+  },
+  {
+   "id": "0023",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 19
+   },
+   "hole_frac": 0.2514,
+   "hole_px": 16476,
+   "art_stats": {
+    "dark_frac": 0.1984,
+    "grad_mean": 333.88
+   },
+   "files": {
+    "gt": "0023_gt.png",
+    "mask": "0023_mask.png",
+    "input": "0023_input.png"
+   }
+  },
+  {
+   "id": "0024",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_flat_black",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "flat_black",
+   "mask_regime": "tight_glyph",
+   "mask_info": {
+    "lines": [
+     "THE DARK LORD HAS AWAKENED",
+     "RUN FOR IT"
+    ],
+    "size": 26,
+    "dilate": 0
+   },
+   "hole_frac": 0.0489,
+   "hole_px": 3205,
+   "art_stats": {
+    "dark_frac": 1.0,
+    "grad_mean": 0.0
+   },
+   "files": {
+    "gt": "0024_gt.png",
+    "mask": "0024_mask.png",
+    "input": "0024_input.png"
+   }
+  },
+  {
+   "id": "0025",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "tight_glyph",
+   "mask_info": {
+    "lines": [
+     "THE LINE WAS BROKEN",
+     "FOX JUMPS OVER"
+    ],
+    "size": 24,
+    "dilate": 0
+   },
+   "hole_frac": 0.0334,
+   "hole_px": 2191,
+   "art_stats": {
+    "dark_frac": 0.1984,
+    "grad_mean": 371.21
+   },
+   "files": {
+    "gt": "0025_gt.png",
+    "mask": "0025_mask.png",
+    "input": "0025_input.png"
+   }
+  },
+  {
+   "id": "0026",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE LINE WAS BROKEN",
+     "RUN FOR IT",
+     "THE LINE WAS BROKEN"
+    ],
+    "size": 23,
+    "dilate": 2
+   },
+   "hole_frac": 0.1319,
+   "hole_px": 8646,
+   "art_stats": {
+    "dark_frac": 0.1897,
+    "grad_mean": 24.11
+   },
+   "files": {
+    "gt": "0026_gt.png",
+    "mask": "0026_mask.png",
+    "input": "0026_input.png"
+   }
+  },
+  {
+   "id": "0027",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     27,
+     32,
+     180,
+     65
+    ]
+   },
+   "hole_frac": 0.182,
+   "hole_px": 11926,
+   "art_stats": {
+    "dark_frac": 0.1801,
+    "grad_mean": 201.99
+   },
+   "files": {
+    "gt": "0027_gt.png",
+    "mask": "0027_mask.png",
+    "input": "0027_input.png"
+   }
+  },
+  {
+   "id": "0028",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "roundrect",
+    "box": [
+     36,
+     103,
+     170,
+     87
+    ]
+   },
+   "hole_frac": 0.2352,
+   "hole_px": 15413,
+   "art_stats": {
+    "dark_frac": 0.297,
+    "grad_mean": 80.84
+   },
+   "files": {
+    "gt": "0028_gt.png",
+    "mask": "0028_mask.png",
+    "input": "0028_input.png"
+   }
+  },
+  {
+   "id": "0029",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "vertical",
+    "box": [
+     188,
+     76,
+     46,
+     158
+    ]
+   },
+   "hole_frac": 0.1112,
+   "hole_px": 7289,
+   "art_stats": {
+    "dark_frac": 0.2098,
+    "grad_mean": 249.79
+   },
+   "files": {
+    "gt": "0029_gt.png",
+    "mask": "0029_mask.png",
+    "input": "0029_input.png"
+   }
+  },
+  {
+   "id": "0030",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     21,
+     49,
+     145,
+     96
+    ]
+   },
+   "hole_frac": 0.2151,
+   "hole_px": 14094,
+   "art_stats": {
+    "dark_frac": 0.1423,
+    "grad_mean": 6.13
+   },
+   "files": {
+    "gt": "0030_gt.png",
+    "mask": "0030_mask.png",
+    "input": "0030_input.png"
+   }
+  },
+  {
+   "id": "0031",
+   "size": 256,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_screentone",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "screentone",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 7
+   },
+   "hole_frac": 0.2739,
+   "hole_px": 17953,
+   "art_stats": {
+    "dark_frac": 0.2671,
+    "grad_mean": 309.84
+   },
+   "files": {
+    "gt": "0031_gt.png",
+    "mask": "0031_mask.png",
+    "input": "0031_input.png"
+   }
+  }
+ ]
+}
