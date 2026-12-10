@@ -3,12 +3,14 @@ name: Hayai fine-tune trial
 # Trial fine-tune of Hayai Inpaint Nano (Apache-2.0) on CPU.
 # Init weights come from the BN-folded ONNX file (pure protobuf, no pickle).
 # Recipe (verified on VM): AdamW lr 3e-4 -> 1e-5 cosine, EMA 0.995,
-# loss L1 hole/valid + Haar wavelet L1 + Scharr edge L1. NO GAN/perceptual.
+# loss L1 hole/valid + Haar wavelet L1 + Scharr edge L1 + FFT-magnitude
+# relative L1 on luma (--w-fft, default 0.5; round 3, see train.py).
+# NO GAN/perceptual.
 # ALWAYS 2 threads (4 threads thrash on this workload).
 # Manual dispatch only; never runs on push/PR.
-# Resume leg (ft2): pass inputs.resume = path of a checkpoint .pt produced
-# by train.py (e.g. train/ft1_step1000.pt); it loads gen + ema_gen, restarts
-# the cosine LR over the new leg, and writes runs/ft2. The shipped EMA
+# Resume leg (ft3): pass inputs.resume = path of a checkpoint .pt produced
+# by train.py (e.g. train/ft2_step4000.pt); it loads gen + ema_gen, restarts
+# the cosine LR over the new leg, and writes runs/ft3. The shipped EMA
 # pickle is never loaded (train.py --resume refuses it).
 
 on:
@@ -23,8 +25,12 @@ on:
         description: "fine-tune steps (smoke mode ignores this)"
         type: number
         default: 300
+      w_fft:
+        description: "weight of the FFT-magnitude relative-L1 loss term (round 3; calibrated default 0.5)"
+        type: number
+        default: 0.5
       resume:
-        description: "checkpoint .pt to resume from, e.g. train/ft1_step1000.pt (empty = fresh from fused ONNX; resume leg writes runs/ft2)"
+        description: "checkpoint .pt to resume from, e.g. train/ft2_step4000.pt (empty = fresh from fused ONNX; resume leg writes runs/ft3)"
         type: string
         default: ""
 
@@ -74,13 +80,14 @@ jobs:
         if: inputs.mode == 'finetune'
         run: |
           if [ -n "${{ inputs.resume }}" ]; then
-            echo "resume leg from ${{ inputs.resume }} -> runs/ft2"
+            echo "resume leg from ${{ inputs.resume }} -> runs/ft3"
             python train/train.py --data train/data --steps ${{ inputs.steps }} --batch 1 --crop 512 \
-              --resume ${{ inputs.resume }} \
-              --threads 2 --log-every 20 --save-every 100 --out runs/ft2
+              --resume ${{ inputs.resume }} --w-fft ${{ inputs.w_fft }} \
+              --threads 2 --log-every 20 --save-every 100 --out runs/ft3
           else
             python train/train.py --data train/data --steps ${{ inputs.steps }} --batch 1 --crop 512 \
               --init onnx --allow-fused-init --onnx train/hayai_inpaint_nano_512.onnx \
+              --w-fft ${{ inputs.w_fft }} \
               --threads 2 --log-every 20 --save-every 100 --out runs/ft1
           fi
 

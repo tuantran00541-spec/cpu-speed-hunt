@@ -71,7 +71,29 @@ def luma(x: torch.Tensor) -> torch.Tensor:
     return 0.299 * x[:, 0:1] + 0.587 * x[:, 1:2] + 0.114 * x[:, 2:3]
 
 
-def compute_loss(out, gt, mask, w_hole=1.0, w_valid=1.0, w_wave=1.0, w_edge=1.0):
+def fft_mag_rel_l1(out, gt, eps=1e-6):
+    """FFT-magnitude relative L1 on mean-subtracted luma, FULL image.
+
+    Mirrors eval.py's fft_mag_rel_l1 (|rfft2(og)| vs |rfft2(gg)| on luma,
+    mean-subtracted) but as a per-bin mean ratio so it is a mean over
+    frequencies like the other loss terms:
+        mean(|M_out - M_gt| / (|M_gt| + eps))
+    (eval's metric is the equivalent sum/sum ratio on the hole bbox crop;
+    the loss uses the full image, not hole-only, so the model also keeps
+    the valid region's spectrum intact. Mean-subtraction kills the DC bin,
+    which would otherwise dominate |M_gt| and swamp the term.)
+    """
+    lo = luma(out)
+    lg = luma(gt)
+    lo = lo - lo.mean(dim=(1, 2), keepdim=True)
+    lg = lg - lg.mean(dim=(1, 2), keepdim=True)
+    m_out = torch.fft.rfft2(lo).abs()
+    m_gt = torch.fft.rfft2(lg).abs()
+    return ((m_out - m_gt).abs() / (m_gt + eps)).mean()
+
+
+def compute_loss(out, gt, mask, w_hole=1.0, w_valid=1.0, w_wave=1.0, w_edge=1.0,
+                 w_fft=1.0):
     """Returns (total, dict of components). All terms are means (area-normalised)."""
     diff = (out - gt).abs()
     hole = mask.clamp(0, 1)
@@ -96,10 +118,17 @@ def compute_loss(out, gt, mask, w_hole=1.0, w_valid=1.0, w_wave=1.0, w_edge=1.0)
     ex_g = F.conv2d(F.pad(lg, (1, 1, 1, 1), mode="replicate"), kx)
     ey_g = F.conv2d(F.pad(lg, (1, 1, 1, 1), mode="replicate"), ky)
     l_edge = ((ex_o - ex_g).abs() + (ey_o - ey_g).abs()).mean()
-    total = w_hole * l_hole + w_valid * l_valid + w_wave * l_wave + w_edge * l_edge
+    # FFT-magnitude relative L1 (round-3 term: L1-only hit its ceiling on
+    # screentone lattice — fft 3.002 at s80 in REPORT3; this term penalises
+    # wrong dot amplitude / missing dots, which pixel L1 cannot see past
+    # a 1-2px phase shift).
+    l_fft = fft_mag_rel_l1(out, gt)
+    total = (w_hole * l_hole + w_valid * l_valid + w_wave * l_wave
+             + w_edge * l_edge + w_fft * l_fft)
     return total, {
         "hole_l1": l_hole.detach().item(), "valid_l1": l_valid.detach().item(),
         "wave_l1": l_wave.detach().item(), "edge_l1": l_edge.detach().item(),
+        "fft_l1": l_fft.detach().item(),
     }
 
 
@@ -269,6 +298,10 @@ def main():
     ap.add_argument("--w-valid", type=float, default=1.0)
     ap.add_argument("--w-wave", type=float, default=1.0)
     ap.add_argument("--w-edge", type=float, default=1.0)
+    ap.add_argument("--w-fft", type=float, default=0.5,
+                    help="weight of the FFT-magnitude relative-L1 term "
+                    "(round-3; calibrated so w_fft*fft ~ hole_l1, see "
+                    "worker-a-fft-loss.md for the measured scale)")
     ap.add_argument("--save-every", type=int, default=1000)
     ap.add_argument("--log-every", type=int, default=20)
     ap.add_argument("--seed", type=int, default=0)
@@ -368,7 +401,7 @@ def main():
             imgs, masks = next(it)
         out = model(imgs, masks)["rgb_comp"]
         loss, comp = compute_loss(out, imgs, masks, args.w_hole, args.w_valid,
-                                  args.w_wave, args.w_edge)
+                                  args.w_wave, args.w_edge, args.w_fft)
         opt.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
@@ -381,7 +414,8 @@ def main():
             rss = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024.0
             print(f"step {step}/{args.steps} loss {float(loss):.4f} "
                   f"(hole {comp['hole_l1']:.4f} valid {comp['valid_l1']:.4f} "
-                  f"wave {comp['wave_l1']:.4f} edge {comp['edge_l1']:.4f}) "
+                  f"wave {comp['wave_l1']:.4f} edge {comp['edge_l1']:.4f} "
+                  f"fft {comp['fft_l1']:.4f}) "
                   f"lr {sched.get_last_lr()[0]:.2e} {el / step:.2f}s/step "
                   f"RSS {rss:.0f}MB", flush=True)
         if step % args.save_every == 0 or step == args.steps:
