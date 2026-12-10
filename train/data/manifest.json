@@ -1,6 +1,6 @@
 {
  "info": {
-  "count": 320,
+  "count": 400,
   "size": 512,
   "seed": 20261210,
   "screentone_share_synth": 0.6,
@@ -14,7 +14,17 @@
    "photo_like": 10
   },
   "art_glob": "/home/hatch/workspace/logging-out-eye-sweep-20261209/ch*/*-clean*.png",
-  "note": "TRIAL dataset: synthetic + previously-cleaned chapter art only. NOT Manga109/AnimeText. Results indicate direction only, not production numbers."
+  "note": "TRIAL dataset: synthetic + previously-cleaned chapter art only. NOT Manga109/AnimeText. Results indicate direction only, not production numbers.",
+  "rebalance": {
+   "date": "2026-12-10",
+   "added": {
+    "photo_like": 40,
+    "busy": 40
+   },
+   "added_ids": "0320-0399",
+   "seed": 20261211,
+   "reason": "REPORT2 \u00a74.2: photo_like regressed +31% MAE after 1000-step fine-tune (only 10 photo_like vs 120 screentone in 320 samples). Added synthetic photo_like/busy only; screentone (120) and real_art (120) unchanged."
+  }
  },
  "samples": [
   {
@@ -10054,6 +10064,2376 @@
     "gt": "0319_gt.png",
     "mask": "0319_mask.png",
     "input": "0319_input.png"
+   }
+  },
+  {
+   "id": "0320",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     64,
+     250,
+     277,
+     185
+    ]
+   },
+   "hole_frac": 0.1579,
+   "hole_px": 41397,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.74
+   },
+   "files": {
+    "gt": "0320_gt.png",
+    "mask": "0320_mask.png",
+    "input": "0320_input.png"
+   }
+  },
+  {
+   "id": "0321",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "FOX JUMPS OVER",
+     "RUN FOR IT"
+    ],
+    "size": 37,
+    "dilate": 2
+   },
+   "hole_frac": 0.0486,
+   "hole_px": 12747,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.76
+   },
+   "files": {
+    "gt": "0321_gt.png",
+    "mask": "0321_mask.png",
+    "input": "0321_input.png"
+   }
+  },
+  {
+   "id": "0322",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     110,
+     18,
+     379,
+     155
+    ]
+   },
+   "hole_frac": 0.2258,
+   "hole_px": 59196,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.8
+   },
+   "files": {
+    "gt": "0322_gt.png",
+    "mask": "0322_mask.png",
+    "input": "0322_input.png"
+   }
+  },
+  {
+   "id": "0323",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "tight_glyph",
+   "mask_info": {
+    "lines": [
+     "THE LAZY DOG",
+     "THE DARK LORD HAS AWAKENED"
+    ],
+    "size": 51,
+    "dilate": 0
+   },
+   "hole_frac": 0.0569,
+   "hole_px": 14914,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.79
+   },
+   "files": {
+    "gt": "0323_gt.png",
+    "mask": "0323_mask.png",
+    "input": "0323_input.png"
+   }
+  },
+  {
+   "id": "0324",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 15
+   },
+   "hole_frac": 0.1473,
+   "hole_px": 38626,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.78
+   },
+   "files": {
+    "gt": "0324_gt.png",
+    "mask": "0324_mask.png",
+    "input": "0324_input.png"
+   }
+  },
+  {
+   "id": "0325",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "vertical",
+    "box": [
+     353,
+     168,
+     111,
+     238
+    ]
+   },
+   "hole_frac": 0.1004,
+   "hole_px": 26324,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.79
+   },
+   "files": {
+    "gt": "0325_gt.png",
+    "mask": "0325_mask.png",
+    "input": "0325_input.png"
+   }
+  },
+  {
+   "id": "0326",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "tight_glyph",
+   "mask_info": {
+    "lines": [
+     "MEANWHILE IN THE CAPITAL",
+     "FOX JUMPS OVER"
+    ],
+    "size": 58,
+    "dilate": 0
+   },
+   "hole_frac": 0.0719,
+   "hole_px": 18848,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.79
+   },
+   "files": {
+    "gt": "0326_gt.png",
+    "mask": "0326_mask.png",
+    "input": "0326_input.png"
+   }
+  },
+  {
+   "id": "0327",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "roundrect",
+    "box": [
+     126,
+     23,
+     238,
+     258
+    ]
+   },
+   "hole_frac": 0.2361,
+   "hole_px": 61890,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.73
+   },
+   "files": {
+    "gt": "0327_gt.png",
+    "mask": "0327_mask.png",
+    "input": "0327_input.png"
+   }
+  },
+  {
+   "id": "0328",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "MEANWHILE IN THE CAPITAL",
+     "THE LINE WAS BROKEN",
+     "RUN FOR IT"
+    ],
+    "size": 34,
+    "dilate": 5
+   },
+   "hole_frac": 0.1386,
+   "hole_px": 36332,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.79
+   },
+   "files": {
+    "gt": "0328_gt.png",
+    "mask": "0328_mask.png",
+    "input": "0328_input.png"
+   }
+  },
+  {
+   "id": "0329",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "tight_glyph",
+   "mask_info": {
+    "lines": [
+     "THE LAZY DOG",
+     "THE DARK LORD HAS AWAKENED"
+    ],
+    "size": 40,
+    "dilate": 0
+   },
+   "hole_frac": 0.033,
+   "hole_px": 8651,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.84
+   },
+   "files": {
+    "gt": "0329_gt.png",
+    "mask": "0329_mask.png",
+    "input": "0329_input.png"
+   }
+  },
+  {
+   "id": "0330",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "vertical",
+    "box": [
+     269,
+     76,
+     109,
+     338
+    ]
+   },
+   "hole_frac": 0.1414,
+   "hole_px": 37078,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.74
+   },
+   "files": {
+    "gt": "0330_gt.png",
+    "mask": "0330_mask.png",
+    "input": "0330_input.png"
+   }
+  },
+  {
+   "id": "0331",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE LAZY DOG",
+     "MEANWHILE IN THE CAPITAL"
+    ],
+    "size": 60,
+    "dilate": 4
+   },
+   "hole_frac": 0.1394,
+   "hole_px": 36533,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.75
+   },
+   "files": {
+    "gt": "0331_gt.png",
+    "mask": "0331_mask.png",
+    "input": "0331_input.png"
+   }
+  },
+  {
+   "id": "0332",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE QUICK BROWN"
+    ],
+    "size": 61,
+    "dilate": 8
+   },
+   "hole_frac": 0.0994,
+   "hole_px": 26056,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.78
+   },
+   "files": {
+    "gt": "0332_gt.png",
+    "mask": "0332_mask.png",
+    "input": "0332_input.png"
+   }
+  },
+  {
+   "id": "0333",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "FOX JUMPS OVER",
+     "WHAT ARE YOU DOING HERE",
+     "I TOLD YOU TWICE"
+    ],
+    "size": 43,
+    "dilate": 2
+   },
+   "hole_frac": 0.1137,
+   "hole_px": 29804,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.8
+   },
+   "files": {
+    "gt": "0333_gt.png",
+    "mask": "0333_mask.png",
+    "input": "0333_input.png"
+   }
+  },
+  {
+   "id": "0334",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     86,
+     224,
+     408,
+     196
+    ]
+   },
+   "hole_frac": 0.2433,
+   "hole_px": 63782,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.87
+   },
+   "files": {
+    "gt": "0334_gt.png",
+    "mask": "0334_mask.png",
+    "input": "0334_input.png"
+   }
+  },
+  {
+   "id": "0335",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     95,
+     197,
+     349,
+     178
+    ]
+   },
+   "hole_frac": 0.2387,
+   "hole_px": 62582,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.75
+   },
+   "files": {
+    "gt": "0335_gt.png",
+    "mask": "0335_mask.png",
+    "input": "0335_input.png"
+   }
+  },
+  {
+   "id": "0336",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "I TOLD YOU TWICE"
+    ],
+    "size": 35,
+    "dilate": 4
+   },
+   "hole_frac": 0.0372,
+   "hole_px": 9759,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.77
+   },
+   "files": {
+    "gt": "0336_gt.png",
+    "mask": "0336_mask.png",
+    "input": "0336_input.png"
+   }
+  },
+  {
+   "id": "0337",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 27
+   },
+   "hole_frac": 0.0671,
+   "hole_px": 17578,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.72
+   },
+   "files": {
+    "gt": "0337_gt.png",
+    "mask": "0337_mask.png",
+    "input": "0337_input.png"
+   }
+  },
+  {
+   "id": "0338",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "roundrect",
+    "box": [
+     38,
+     167,
+     367,
+     162
+    ]
+   },
+   "hole_frac": 0.2286,
+   "hole_px": 59933,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.78
+   },
+   "files": {
+    "gt": "0338_gt.png",
+    "mask": "0338_mask.png",
+    "input": "0338_input.png"
+   }
+  },
+  {
+   "id": "0339",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     98,
+     205,
+     339,
+     121
+    ]
+   },
+   "hole_frac": 0.1574,
+   "hole_px": 41268,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.77
+   },
+   "files": {
+    "gt": "0339_gt.png",
+    "mask": "0339_mask.png",
+    "input": "0339_input.png"
+   }
+  },
+  {
+   "id": "0340",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     100,
+     175,
+     339,
+     231
+    ]
+   },
+   "hole_frac": 0.2406,
+   "hole_px": 63060,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.78
+   },
+   "files": {
+    "gt": "0340_gt.png",
+    "mask": "0340_mask.png",
+    "input": "0340_input.png"
+   }
+  },
+  {
+   "id": "0341",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     142,
+     153,
+     273,
+     323
+    ]
+   },
+   "hole_frac": 0.2684,
+   "hole_px": 70356,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.75
+   },
+   "files": {
+    "gt": "0341_gt.png",
+    "mask": "0341_mask.png",
+    "input": "0341_input.png"
+   }
+  },
+  {
+   "id": "0342",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     89,
+     296,
+     314,
+     193
+    ]
+   },
+   "hole_frac": 0.2322,
+   "hole_px": 60866,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.81
+   },
+   "files": {
+    "gt": "0342_gt.png",
+    "mask": "0342_mask.png",
+    "input": "0342_input.png"
+   }
+  },
+  {
+   "id": "0343",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 24
+   },
+   "hole_frac": 0.0576,
+   "hole_px": 15097,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.86
+   },
+   "files": {
+    "gt": "0343_gt.png",
+    "mask": "0343_mask.png",
+    "input": "0343_input.png"
+   }
+  },
+  {
+   "id": "0344",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     182,
+     176,
+     317,
+     226
+    ]
+   },
+   "hole_frac": 0.2198,
+   "hole_px": 57616,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.78
+   },
+   "files": {
+    "gt": "0344_gt.png",
+    "mask": "0344_mask.png",
+    "input": "0344_input.png"
+   }
+  },
+  {
+   "id": "0345",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     164,
+     136,
+     304,
+     133
+    ]
+   },
+   "hole_frac": 0.1533,
+   "hole_px": 40174,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.82
+   },
+   "files": {
+    "gt": "0345_gt.png",
+    "mask": "0345_mask.png",
+    "input": "0345_input.png"
+   }
+  },
+  {
+   "id": "0346",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 35
+   },
+   "hole_frac": 0.0911,
+   "hole_px": 23883,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.81
+   },
+   "files": {
+    "gt": "0346_gt.png",
+    "mask": "0346_mask.png",
+    "input": "0346_input.png"
+   }
+  },
+  {
+   "id": "0347",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     12,
+     139,
+     303,
+     279
+    ]
+   },
+   "hole_frac": 0.259,
+   "hole_px": 67887,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.83
+   },
+   "files": {
+    "gt": "0347_gt.png",
+    "mask": "0347_mask.png",
+    "input": "0347_input.png"
+   }
+  },
+  {
+   "id": "0348",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     53,
+     90,
+     299,
+     307
+    ]
+   },
+   "hole_frac": 0.2803,
+   "hole_px": 73489,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.76
+   },
+   "files": {
+    "gt": "0348_gt.png",
+    "mask": "0348_mask.png",
+    "input": "0348_input.png"
+   }
+  },
+  {
+   "id": "0349",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE LINE WAS BROKEN",
+     "RUN FOR IT",
+     "FOX JUMPS OVER"
+    ],
+    "size": 31,
+    "dilate": 8
+   },
+   "hole_frac": 0.1266,
+   "hole_px": 33182,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.79
+   },
+   "files": {
+    "gt": "0349_gt.png",
+    "mask": "0349_mask.png",
+    "input": "0349_input.png"
+   }
+  },
+  {
+   "id": "0350",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE LAZY DOG",
+     "I TOLD YOU TWICE"
+    ],
+    "size": 56,
+    "dilate": 8
+   },
+   "hole_frac": 0.1482,
+   "hole_px": 38857,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.73
+   },
+   "files": {
+    "gt": "0350_gt.png",
+    "mask": "0350_mask.png",
+    "input": "0350_input.png"
+   }
+  },
+  {
+   "id": "0351",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     126,
+     302,
+     329,
+     139
+    ]
+   },
+   "hole_frac": 0.1755,
+   "hole_px": 46016,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.76
+   },
+   "files": {
+    "gt": "0351_gt.png",
+    "mask": "0351_mask.png",
+    "input": "0351_input.png"
+   }
+  },
+  {
+   "id": "0352",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     91,
+     190,
+     402,
+     192
+    ]
+   },
+   "hole_frac": 0.2351,
+   "hole_px": 61638,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.84
+   },
+   "files": {
+    "gt": "0352_gt.png",
+    "mask": "0352_mask.png",
+    "input": "0352_input.png"
+   }
+  },
+  {
+   "id": "0353",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     19,
+     18,
+     359,
+     194
+    ]
+   },
+   "hole_frac": 0.2669,
+   "hole_px": 69956,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.73
+   },
+   "files": {
+    "gt": "0353_gt.png",
+    "mask": "0353_mask.png",
+    "input": "0353_input.png"
+   }
+  },
+  {
+   "id": "0354",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE QUICK BROWN",
+     "THE LINE WAS BROKEN"
+    ],
+    "size": 36,
+    "dilate": 3
+   },
+   "hole_frac": 0.0732,
+   "hole_px": 19186,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.8
+   },
+   "files": {
+    "gt": "0354_gt.png",
+    "mask": "0354_mask.png",
+    "input": "0354_input.png"
+   }
+  },
+  {
+   "id": "0355",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE LAZY DOG",
+     "THE LINE WAS BROKEN"
+    ],
+    "size": 24,
+    "dilate": 4
+   },
+   "hole_frac": 0.0455,
+   "hole_px": 11939,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.8
+   },
+   "files": {
+    "gt": "0355_gt.png",
+    "mask": "0355_mask.png",
+    "input": "0355_input.png"
+   }
+  },
+  {
+   "id": "0356",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 29
+   },
+   "hole_frac": 0.2854,
+   "hole_px": 74828,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.74
+   },
+   "files": {
+    "gt": "0356_gt.png",
+    "mask": "0356_mask.png",
+    "input": "0356_input.png"
+   }
+  },
+  {
+   "id": "0357",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE DARK LORD HAS AWAKENED",
+     "THE LINE WAS BROKEN"
+    ],
+    "size": 34,
+    "dilate": 7
+   },
+   "hole_frac": 0.1239,
+   "hole_px": 32484,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.74
+   },
+   "files": {
+    "gt": "0357_gt.png",
+    "mask": "0357_mask.png",
+    "input": "0357_input.png"
+   }
+  },
+  {
+   "id": "0358",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "roundrect",
+    "box": [
+     66,
+     98,
+     296,
+     247
+    ]
+   },
+   "hole_frac": 0.2833,
+   "hole_px": 74267,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.75
+   },
+   "files": {
+    "gt": "0358_gt.png",
+    "mask": "0358_mask.png",
+    "input": "0358_input.png"
+   }
+  },
+  {
+   "id": "0359",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_photo_like",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "photo_like",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     41,
+     195,
+     311,
+     165
+    ]
+   },
+   "hole_frac": 0.1589,
+   "hole_px": 41660,
+   "art_stats": {
+    "dark_frac": 0.4685,
+    "grad_mean": 23.75
+   },
+   "files": {
+    "gt": "0359_gt.png",
+    "mask": "0359_mask.png",
+    "input": "0359_input.png"
+   }
+  },
+  {
+   "id": "0360",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     96,
+     143,
+     397,
+     143
+    ]
+   },
+   "hole_frac": 0.2176,
+   "hole_px": 57044,
+   "art_stats": {
+    "dark_frac": 0.1051,
+    "grad_mean": 67.39
+   },
+   "files": {
+    "gt": "0360_gt.png",
+    "mask": "0360_mask.png",
+    "input": "0360_input.png"
+   }
+  },
+  {
+   "id": "0361",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 21
+   },
+   "hole_frac": 0.0568,
+   "hole_px": 14891,
+   "art_stats": {
+    "dark_frac": 0.1079,
+    "grad_mean": 70.94
+   },
+   "files": {
+    "gt": "0361_gt.png",
+    "mask": "0361_mask.png",
+    "input": "0361_input.png"
+   }
+  },
+  {
+   "id": "0362",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 40
+   },
+   "hole_frac": 0.1672,
+   "hole_px": 43827,
+   "art_stats": {
+    "dark_frac": 0.1027,
+    "grad_mean": 65.01
+   },
+   "files": {
+    "gt": "0362_gt.png",
+    "mask": "0362_mask.png",
+    "input": "0362_input.png"
+   }
+  },
+  {
+   "id": "0363",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 1,
+    "width": 27
+   },
+   "hole_frac": 0.1889,
+   "hole_px": 49526,
+   "art_stats": {
+    "dark_frac": 0.1014,
+    "grad_mean": 66.05
+   },
+   "files": {
+    "gt": "0363_gt.png",
+    "mask": "0363_mask.png",
+    "input": "0363_input.png"
+   }
+  },
+  {
+   "id": "0364",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 23
+   },
+   "hole_frac": 0.1908,
+   "hole_px": 50011,
+   "art_stats": {
+    "dark_frac": 0.0993,
+    "grad_mean": 63.31
+   },
+   "files": {
+    "gt": "0364_gt.png",
+    "mask": "0364_mask.png",
+    "input": "0364_input.png"
+   }
+  },
+  {
+   "id": "0365",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "roundrect",
+    "box": [
+     120,
+     252,
+     304,
+     233
+    ]
+   },
+   "hole_frac": 0.2706,
+   "hole_px": 70926,
+   "art_stats": {
+    "dark_frac": 0.1028,
+    "grad_mean": 67.9
+   },
+   "files": {
+    "gt": "0365_gt.png",
+    "mask": "0365_mask.png",
+    "input": "0365_input.png"
+   }
+  },
+  {
+   "id": "0366",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 17
+   },
+   "hole_frac": 0.2484,
+   "hole_px": 65108,
+   "art_stats": {
+    "dark_frac": 0.1022,
+    "grad_mean": 68.72
+   },
+   "files": {
+    "gt": "0366_gt.png",
+    "mask": "0366_mask.png",
+    "input": "0366_input.png"
+   }
+  },
+  {
+   "id": "0367",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     102,
+     53,
+     375,
+     176
+    ]
+   },
+   "hole_frac": 0.2031,
+   "hole_px": 53248,
+   "art_stats": {
+    "dark_frac": 0.099,
+    "grad_mean": 66.57
+   },
+   "files": {
+    "gt": "0367_gt.png",
+    "mask": "0367_mask.png",
+    "input": "0367_input.png"
+   }
+  },
+  {
+   "id": "0368",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "roundrect",
+    "box": [
+     33,
+     67,
+     300,
+     170
+    ]
+   },
+   "hole_frac": 0.1959,
+   "hole_px": 51343,
+   "art_stats": {
+    "dark_frac": 0.1106,
+    "grad_mean": 72.79
+   },
+   "files": {
+    "gt": "0368_gt.png",
+    "mask": "0368_mask.png",
+    "input": "0368_input.png"
+   }
+  },
+  {
+   "id": "0369",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 21
+   },
+   "hole_frac": 0.051,
+   "hole_px": 13363,
+   "art_stats": {
+    "dark_frac": 0.1034,
+    "grad_mean": 65.74
+   },
+   "files": {
+    "gt": "0369_gt.png",
+    "mask": "0369_mask.png",
+    "input": "0369_input.png"
+   }
+  },
+  {
+   "id": "0370",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "I TOLD YOU TWICE",
+     "THE LINE WAS BROKEN"
+    ],
+    "size": 62,
+    "dilate": 7
+   },
+   "hole_frac": 0.173,
+   "hole_px": 45338,
+   "art_stats": {
+    "dark_frac": 0.1014,
+    "grad_mean": 64.94
+   },
+   "files": {
+    "gt": "0370_gt.png",
+    "mask": "0370_mask.png",
+    "input": "0370_input.png"
+   }
+  },
+  {
+   "id": "0371",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 23
+   },
+   "hole_frac": 0.1042,
+   "hole_px": 27312,
+   "art_stats": {
+    "dark_frac": 0.1064,
+    "grad_mean": 67.91
+   },
+   "files": {
+    "gt": "0371_gt.png",
+    "mask": "0371_mask.png",
+    "input": "0371_input.png"
+   }
+  },
+  {
+   "id": "0372",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "roundrect",
+    "box": [
+     60,
+     14,
+     365,
+     182
+    ]
+   },
+   "hole_frac": 0.2558,
+   "hole_px": 67069,
+   "art_stats": {
+    "dark_frac": 0.1094,
+    "grad_mean": 70.37
+   },
+   "files": {
+    "gt": "0372_gt.png",
+    "mask": "0372_mask.png",
+    "input": "0372_input.png"
+   }
+  },
+  {
+   "id": "0373",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE LINE WAS BROKEN"
+    ],
+    "size": 36,
+    "dilate": 8
+   },
+   "hole_frac": 0.0689,
+   "hole_px": 18062,
+   "art_stats": {
+    "dark_frac": 0.1072,
+    "grad_mean": 67.78
+   },
+   "files": {
+    "gt": "0373_gt.png",
+    "mask": "0373_mask.png",
+    "input": "0373_input.png"
+   }
+  },
+  {
+   "id": "0374",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     53,
+     29,
+     291,
+     175
+    ]
+   },
+   "hole_frac": 0.1957,
+   "hole_px": 51308,
+   "art_stats": {
+    "dark_frac": 0.1116,
+    "grad_mean": 70.6
+   },
+   "files": {
+    "gt": "0374_gt.png",
+    "mask": "0374_mask.png",
+    "input": "0374_input.png"
+   }
+  },
+  {
+   "id": "0375",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "FOX JUMPS OVER",
+     "RUN FOR IT",
+     "THE LINE WAS BROKEN"
+    ],
+    "size": 43,
+    "dilate": 4
+   },
+   "hole_frac": 0.1318,
+   "hole_px": 34561,
+   "art_stats": {
+    "dark_frac": 0.1036,
+    "grad_mean": 65.07
+   },
+   "files": {
+    "gt": "0375_gt.png",
+    "mask": "0375_mask.png",
+    "input": "0375_input.png"
+   }
+  },
+  {
+   "id": "0376",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     41,
+     50,
+     277,
+     166
+    ]
+   },
+   "hole_frac": 0.1748,
+   "hole_px": 45826,
+   "art_stats": {
+    "dark_frac": 0.1038,
+    "grad_mean": 66.53
+   },
+   "files": {
+    "gt": "0376_gt.png",
+    "mask": "0376_mask.png",
+    "input": "0376_input.png"
+   }
+  },
+  {
+   "id": "0377",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     76,
+     272,
+     210,
+     216
+    ]
+   },
+   "hole_frac": 0.1386,
+   "hole_px": 36339,
+   "art_stats": {
+    "dark_frac": 0.1046,
+    "grad_mean": 66.97
+   },
+   "files": {
+    "gt": "0377_gt.png",
+    "mask": "0377_mask.png",
+    "input": "0377_input.png"
+   }
+  },
+  {
+   "id": "0378",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 12
+   },
+   "hole_frac": 0.0724,
+   "hole_px": 18975,
+   "art_stats": {
+    "dark_frac": 0.1027,
+    "grad_mean": 65.23
+   },
+   "files": {
+    "gt": "0378_gt.png",
+    "mask": "0378_mask.png",
+    "input": "0378_input.png"
+   }
+  },
+  {
+   "id": "0379",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "RUN FOR IT",
+     "RUN FOR IT",
+     "THE LINE WAS BROKEN"
+    ],
+    "size": 27,
+    "dilate": 4
+   },
+   "hole_frac": 0.0662,
+   "hole_px": 17366,
+   "art_stats": {
+    "dark_frac": 0.1059,
+    "grad_mean": 68.02
+   },
+   "files": {
+    "gt": "0379_gt.png",
+    "mask": "0379_mask.png",
+    "input": "0379_input.png"
+   }
+  },
+  {
+   "id": "0380",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "roundrect",
+    "box": [
+     26,
+     185,
+     261,
+     199
+    ]
+   },
+   "hole_frac": 0.1983,
+   "hole_px": 51975,
+   "art_stats": {
+    "dark_frac": 0.1086,
+    "grad_mean": 67.81
+   },
+   "files": {
+    "gt": "0380_gt.png",
+    "mask": "0380_mask.png",
+    "input": "0380_input.png"
+   }
+  },
+  {
+   "id": "0381",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE LAZY DOG"
+    ],
+    "size": 68,
+    "dilate": 6
+   },
+   "hole_frac": 0.0665,
+   "hole_px": 17445,
+   "art_stats": {
+    "dark_frac": 0.1037,
+    "grad_mean": 67.88
+   },
+   "files": {
+    "gt": "0381_gt.png",
+    "mask": "0381_mask.png",
+    "input": "0381_input.png"
+   }
+  },
+  {
+   "id": "0382",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "MEANWHILE IN THE CAPITAL"
+    ],
+    "size": 45,
+    "dilate": 8
+   },
+   "hole_frac": 0.0783,
+   "hole_px": 20526,
+   "art_stats": {
+    "dark_frac": 0.1034,
+    "grad_mean": 67.03
+   },
+   "files": {
+    "gt": "0382_gt.png",
+    "mask": "0382_mask.png",
+    "input": "0382_input.png"
+   }
+  },
+  {
+   "id": "0383",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     171,
+     79,
+     275,
+     138
+    ]
+   },
+   "hole_frac": 0.1459,
+   "hole_px": 38248,
+   "art_stats": {
+    "dark_frac": 0.1055,
+    "grad_mean": 65.98
+   },
+   "files": {
+    "gt": "0383_gt.png",
+    "mask": "0383_mask.png",
+    "input": "0383_input.png"
+   }
+  },
+  {
+   "id": "0384",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "WHAT ARE YOU DOING HERE"
+    ],
+    "size": 35,
+    "dilate": 5
+   },
+   "hole_frac": 0.0439,
+   "hole_px": 11510,
+   "art_stats": {
+    "dark_frac": 0.1125,
+    "grad_mean": 73.38
+   },
+   "files": {
+    "gt": "0384_gt.png",
+    "mask": "0384_mask.png",
+    "input": "0384_input.png"
+   }
+  },
+  {
+   "id": "0385",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 2,
+    "width": 16
+   },
+   "hole_frac": 0.0362,
+   "hole_px": 9484,
+   "art_stats": {
+    "dark_frac": 0.1046,
+    "grad_mean": 66.55
+   },
+   "files": {
+    "gt": "0385_gt.png",
+    "mask": "0385_mask.png",
+    "input": "0385_input.png"
+   }
+  },
+  {
+   "id": "0386",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "horizontal",
+    "box": [
+     36,
+     83,
+     432,
+     155
+    ]
+   },
+   "hole_frac": 0.2567,
+   "hole_px": 67280,
+   "art_stats": {
+    "dark_frac": 0.1021,
+    "grad_mean": 66.53
+   },
+   "files": {
+    "gt": "0386_gt.png",
+    "mask": "0386_mask.png",
+    "input": "0386_input.png"
+   }
+  },
+  {
+   "id": "0387",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 3,
+    "width": 34
+   },
+   "hole_frac": 0.2443,
+   "hole_px": 64032,
+   "art_stats": {
+    "dark_frac": 0.1105,
+    "grad_mean": 68.98
+   },
+   "files": {
+    "gt": "0387_gt.png",
+    "mask": "0387_mask.png",
+    "input": "0387_input.png"
+   }
+  },
+  {
+   "id": "0388",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "SHE STOOD THERE THREE DAYS",
+     "WHAT ARE YOU DOING HERE"
+    ],
+    "size": 80,
+    "dilate": 4
+   },
+   "hole_frac": 0.1521,
+   "hole_px": 39881,
+   "art_stats": {
+    "dark_frac": 0.1039,
+    "grad_mean": 67.68
+   },
+   "files": {
+    "gt": "0388_gt.png",
+    "mask": "0388_mask.png",
+    "input": "0388_input.png"
+   }
+  },
+  {
+   "id": "0389",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "sfx_brush",
+   "mask_info": {
+    "strokes": 1,
+    "width": 36
+   },
+   "hole_frac": 0.2239,
+   "hole_px": 58695,
+   "art_stats": {
+    "dark_frac": 0.1042,
+    "grad_mean": 66.75
+   },
+   "files": {
+    "gt": "0389_gt.png",
+    "mask": "0389_mask.png",
+    "input": "0389_input.png"
+   }
+  },
+  {
+   "id": "0390",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     74,
+     43,
+     408,
+     193
+    ]
+   },
+   "hole_frac": 0.2413,
+   "hole_px": 63256,
+   "art_stats": {
+    "dark_frac": 0.1058,
+    "grad_mean": 69.76
+   },
+   "files": {
+    "gt": "0390_gt.png",
+    "mask": "0390_mask.png",
+    "input": "0390_input.png"
+   }
+  },
+  {
+   "id": "0391",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     52,
+     279,
+     372,
+     186
+    ]
+   },
+   "hole_frac": 0.2123,
+   "hole_px": 55655,
+   "art_stats": {
+    "dark_frac": 0.1057,
+    "grad_mean": 68.04
+   },
+   "files": {
+    "gt": "0391_gt.png",
+    "mask": "0391_mask.png",
+    "input": "0391_input.png"
+   }
+  },
+  {
+   "id": "0392",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "vertical",
+    "box": [
+     18,
+     23,
+     98,
+     408
+    ]
+   },
+   "hole_frac": 0.1528,
+   "hole_px": 40047,
+   "art_stats": {
+    "dark_frac": 0.1037,
+    "grad_mean": 68.29
+   },
+   "files": {
+    "gt": "0392_gt.png",
+    "mask": "0392_mask.png",
+    "input": "0392_input.png"
+   }
+  },
+  {
+   "id": "0393",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "THE DARK LORD HAS AWAKENED"
+    ],
+    "size": 74,
+    "dilate": 2
+   },
+   "hole_frac": 0.0604,
+   "hole_px": 15846,
+   "art_stats": {
+    "dark_frac": 0.1023,
+    "grad_mean": 66.28
+   },
+   "files": {
+    "gt": "0393_gt.png",
+    "mask": "0393_mask.png",
+    "input": "0393_input.png"
+   }
+  },
+  {
+   "id": "0394",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "bubble_block",
+   "mask_info": {
+    "kind": "ellipse",
+    "box": [
+     206,
+     275,
+     211,
+     142
+    ]
+   },
+   "hole_frac": 0.0933,
+   "hole_px": 24450,
+   "art_stats": {
+    "dark_frac": 0.1052,
+    "grad_mean": 66.07
+   },
+   "files": {
+    "gt": "0394_gt.png",
+    "mask": "0394_mask.png",
+    "input": "0394_input.png"
+   }
+  },
+  {
+   "id": "0395",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "KRAK!"
+    ],
+    "size": 60,
+    "dilate": 4
+   },
+   "hole_frac": 0.0332,
+   "hole_px": 8709,
+   "art_stats": {
+    "dark_frac": 0.1068,
+    "grad_mean": 71.61
+   },
+   "files": {
+    "gt": "0395_gt.png",
+    "mask": "0395_mask.png",
+    "input": "0395_input.png"
+   }
+  },
+  {
+   "id": "0396",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dialogue_box",
+   "mask_info": {
+    "orientation": "vertical",
+    "box": [
+     227,
+     176,
+     139,
+     280
+    ]
+   },
+   "hole_frac": 0.149,
+   "hole_px": 39072,
+   "art_stats": {
+    "dark_frac": 0.1016,
+    "grad_mean": 67.4
+   },
+   "files": {
+    "gt": "0396_gt.png",
+    "mask": "0396_mask.png",
+    "input": "0396_input.png"
+   }
+  },
+  {
+   "id": "0397",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "tight_glyph",
+   "mask_info": {
+    "lines": [
+     "SHE STOOD THERE THREE DAYS",
+     "THE DARK LORD HAS AWAKENED"
+    ],
+    "size": 47,
+    "dilate": 0
+   },
+   "hole_frac": 0.06,
+   "hole_px": 15727,
+   "art_stats": {
+    "dark_frac": 0.1088,
+    "grad_mean": 68.67
+   },
+   "files": {
+    "gt": "0397_gt.png",
+    "mask": "0397_mask.png",
+    "input": "0397_input.png"
+   }
+  },
+  {
+   "id": "0398",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "tight_glyph",
+   "mask_info": {
+    "lines": [
+     "MEANWHILE IN THE CAPITAL"
+    ],
+    "size": 57,
+    "dilate": 0
+   },
+   "hole_frac": 0.0347,
+   "hole_px": 9103,
+   "art_stats": {
+    "dark_frac": 0.1046,
+    "grad_mean": 69.02
+   },
+   "files": {
+    "gt": "0398_gt.png",
+    "mask": "0398_mask.png",
+    "input": "0398_input.png"
+   }
+  },
+  {
+   "id": "0399",
+   "size": 512,
+   "source": {
+    "kind": "synthetic",
+    "generator": "build_dataset.bg_busy",
+    "file": "train/build_dataset.py"
+   },
+   "bg_type": "busy",
+   "mask_regime": "dilated_text",
+   "mask_info": {
+    "lines": [
+     "SHE STOOD THERE THREE DAYS",
+     "I TOLD YOU TWICE",
+     "FOX JUMPS OVER"
+    ],
+    "size": 47,
+    "dilate": 6
+   },
+   "hole_frac": 0.2163,
+   "hole_px": 56691,
+   "art_stats": {
+    "dark_frac": 0.1033,
+    "grad_mean": 65.86
+   },
+   "files": {
+    "gt": "0399_gt.png",
+    "mask": "0399_mask.png",
+    "input": "0399_input.png"
    }
   }
  ]
