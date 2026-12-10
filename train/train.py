@@ -249,6 +249,14 @@ def main():
     ap.add_argument("--onnx", type=str, default="/home/hatch/workspace/lama-exploit-tests/work/worker3/hayai_inpaint_nano_512.onnx")
     ap.add_argument("--allow-fused-init", action="store_true",
                     help="allow training from ONNX/fused weights (BN stats are identity; not recommended)")
+    ap.add_argument("--resume", type=str, default=None,
+                    help="resume from a checkpoint .pt produced by this script: "
+                    "loads its 'gen' into the model and 'ema_gen' into the EMA "
+                    "shadow; overrides --init. LR restarts its cosine over "
+                    "--steps and the step counter restarts at 1 (leg-local). "
+                    "The shipped EMA pickle "
+                    "(train/weights/hayai_inpaint_nano_latest_ema.pt) is NEVER "
+                    "loaded through this path — passing it is refused.")
     ap.add_argument("--out", type=str, required=True)
     ap.add_argument("--steps", type=int, default=20000)
     ap.add_argument("--batch", type=int, default=1)
@@ -289,7 +297,34 @@ def main():
     it = iter(loader)
 
     # --- model ---
-    if args.init == "random":
+    ema_sd = None
+    if args.resume:
+        # Resume ONLY from a checkpoint produced by this script. The shipped
+        # EMA pickle is never loaded through this path (see --resume help).
+        rpath = Path(args.resume)
+        if "hayai_inpaint_nano_latest_ema" in rpath.name:
+            raise SystemExit(
+                "--resume refuses the shipped EMA pickle "
+                "(train/weights/hayai_inpaint_nano_latest_ema.pt): resume "
+                "only from a checkpoint produced by this script")
+        model = HayaiInpaintNano()
+        ckpt = torch.load(str(rpath), map_location="cpu", weights_only=False)
+        if isinstance(ckpt, dict) and "gen" in ckpt:
+            gen_sd, ema_sd = ckpt["gen"], ckpt.get("ema_gen")
+            src_step = ckpt.get("step")
+        else:
+            gen_sd, src_step = ckpt, None
+        # Checkpoints written by this script store FUSED state dicts (BN
+        # folded into convs, no BN keys — the ft1 model itself was built and
+        # trained fused). A fresh model is unfused, so fuse first, then load
+        # — same order as build_from_fused_onnx and eval.py's .pt path.
+        model.fuse_for_export()
+        missing, unexpected = model.load_state_dict(gen_sd, strict=False)
+        assert not missing and not unexpected, f"resume load mismatch: missing={missing[:5]} unexpected={unexpected[:5]}"
+        print(f"resume: {rpath} (source step {src_step}, "
+              f"{sum(p.numel() for p in model.parameters())} params; "
+              f"EMA shadow {'restored' if ema_sd is not None else 'fresh from model'})")
+    elif args.init == "random":
         model = HayaiInpaintNano()
         print("init: random")
     elif args.init == "onnx":
@@ -305,6 +340,10 @@ def main():
         print(f"init: EMA weights from {args.weights} ({sum(p.numel() for p in model.parameters())} params)")
     model.train()
     ema = EMA(model, args.ema_decay)
+    if ema_sd is not None:
+        missing, unexpected = ema.shadow.load_state_dict(ema_sd, strict=False)
+        assert not missing and not unexpected, f"EMA shadow load mismatch: missing={missing[:5]} unexpected={unexpected[:5]}"
+        print("resume: EMA shadow restored from checkpoint ema_gen")
 
     opt = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=args.wd)
     sched = torch.optim.lr_scheduler.LambdaLR(

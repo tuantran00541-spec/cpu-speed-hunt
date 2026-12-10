@@ -6,6 +6,10 @@ name: Hayai fine-tune trial
 # loss L1 hole/valid + Haar wavelet L1 + Scharr edge L1. NO GAN/perceptual.
 # ALWAYS 2 threads (4 threads thrash on this workload).
 # Manual dispatch only; never runs on push/PR.
+# Resume leg (ft2): pass inputs.resume = path of a checkpoint .pt produced
+# by train.py (e.g. train/ft1_step1000.pt); it loads gen + ema_gen, restarts
+# the cosine LR over the new leg, and writes runs/ft2. The shipped EMA
+# pickle is never loaded (train.py --resume refuses it).
 
 on:
   workflow_dispatch:
@@ -19,6 +23,10 @@ on:
         description: "fine-tune steps (smoke mode ignores this)"
         type: number
         default: 300
+      resume:
+        description: "checkpoint .pt to resume from, e.g. train/ft1_step1000.pt (empty = fresh from fused ONNX; resume leg writes runs/ft2)"
+        type: string
+        default: ""
 
 env:
   OMP_NUM_THREADS: "2"
@@ -65,9 +73,16 @@ jobs:
       - name: Fine-tune — real data @512
         if: inputs.mode == 'finetune'
         run: |
-          python train/train.py --data train/data --steps ${{ inputs.steps }} --batch 1 --crop 512 \
-            --init onnx --allow-fused-init --onnx train/hayai_inpaint_nano_512.onnx \
-            --threads 2 --log-every 20 --save-every 100 --out runs/ft1
+          if [ -n "${{ inputs.resume }}" ]; then
+            echo "resume leg from ${{ inputs.resume }} -> runs/ft2"
+            python train/train.py --data train/data --steps ${{ inputs.steps }} --batch 1 --crop 512 \
+              --resume ${{ inputs.resume }} \
+              --threads 2 --log-every 20 --save-every 100 --out runs/ft2
+          else
+            python train/train.py --data train/data --steps ${{ inputs.steps }} --batch 1 --crop 512 \
+              --init onnx --allow-fused-init --onnx train/hayai_inpaint_nano_512.onnx \
+              --threads 2 --log-every 20 --save-every 100 --out runs/ft1
+          fi
 
       - name: Upload checkpoints + logs
         uses: actions/upload-artifact@v4
