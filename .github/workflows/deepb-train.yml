@@ -1,0 +1,116 @@
+name: DeepB Kiuyha fine-tune
+
+# Worker B (kiuyha-deep-weights) — aggressive-modify fine-tune legs on GitHub CPU.
+# Start weights = NEW5 .pt (release asset new5-start.pt), data = deepb-data
+# release asset kiuyha-deepb-data.zip (438 train + 45 val slices, round-7
+# heavy + 70 singles). Legs are SHORT: backbone frozen, few params, time cap
+# binds before epochs. Manual dispatch only; never runs on push/PR.
+# Recipe mirrors kiuyha-train-round7-s.yml (imgsz 1024, batch 8, workers 3,
+# AdamW lr0 per-arm, cos_lr, degrees 5, fliplr 0.0) except freeze + short legs.
+# Export ONNX at the app's size (imgsz 1280, opset 17) like round-7.
+
+on:
+  workflow_dispatch:
+    inputs:
+      epochs:
+        description: "max epochs (time cap binds first)"
+        type: number
+        default: 8
+      time_hours:
+        description: "ultralytics time cap, hours"
+        type: number
+        default: 2.0
+      arms:
+        description: "comma-separated arms to run"
+        type: string
+        default: "scorebranch,sppfcut"
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arm: scorebranch
+            freeze: 23
+            lr0: 0.001
+          - arm: sppfcut
+            freeze: 9
+            lr0: 0.0005
+          - arm: p4reinit
+            freeze: 10
+            lr0: 0.0005
+          - arm: p5reinit
+            freeze: 10
+            lr0: 0.0005
+    if: contains(inputs.arms, matrix.arm)
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: deepb-kiuyha
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Ultralytics on CPU torch
+        run: |
+          python -m pip install --only-binary :all: torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install --only-binary :all: ultralytics==8.4.164 onnx==1.23.2 onnxslim==0.1.98
+          python -c "import torch, ultralytics; print('torch', torch.__version__, '| ultralytics', ultralytics.__version__)"
+
+      - name: Fetch data + NEW5 start weights
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release download deepb-data --repo tuantran00541-spec/cpu-speed-hunt \
+            --pattern 'kiuyha-deepb-data.zip' --pattern 'new5-start.pt'
+          ls -la kiuyha-deepb-data.zip new5-start.pt
+          unzip -q -o kiuyha-deepb-data.zip
+          ls deepb-data
+          python -c "import pathlib; t=len(list(pathlib.Path('deepb-data/images/train').glob('*'))); v=len(list(pathlib.Path('deepb-data/images/val').glob('*'))); print('train', t, 'val', v); assert t==438 and v==45, (t, v)"
+
+      - name: Prep arm weights
+        run: |
+          python deepb/deepb_prep.py --arm ${{ matrix.arm }} --start-pt new5-start.pt --out start.pt --yaml-out yolo26n-sppfcut.yaml
+          ls -la start.pt
+
+      - name: Train (frozen backbone, short leg)
+        run: |
+          sed -i "s#^path: .*#path: $PWD/deepb-data#" deepb-data/data.yaml
+          yolo detect train model=start.pt data=deepb-data/data.yaml imgsz=1024 batch=8 workers=3 device=cpu \
+            time=${{ inputs.time_hours }} epochs=${{ inputs.epochs }} patience=100 freeze=${{ matrix.freeze }} optimizer=AdamW lr0=${{ matrix.lr0 }} cos_lr=True \
+            degrees=5 fliplr=0.0 plots=False project=$PWD/runs name=${{ matrix.arm }} exist_ok=True 2>&1 | tee train-${{ matrix.arm }}.log
+          echo "--- results.csv ---"; tail -5 runs/${{ matrix.arm }}/results.csv
+
+      - name: Keep the weights
+        if: always()
+        run: |
+          best=$(find "$PWD/runs" -path "*/${{ matrix.arm }}/weights/best.pt" | head -1)
+          [ -n "$best" ] || best=$(find "$PWD/runs" -path "*/${{ matrix.arm }}/weights/last.pt" | head -1)
+          cp "$best" ${{ matrix.arm }}.pt && cp "runs/${{ matrix.arm }}/results.csv" .
+          ls -la ${{ matrix.arm }}.pt results.csv
+
+      - name: Export to ONNX at the app's size
+        run: |
+          yolo export model=${{ matrix.arm }}.pt format=onnx imgsz=1280 opset=17
+          ls -la ${{ matrix.arm }}.onnx
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deepb-${{ matrix.arm }}-${{ github.run_id }}
+          path: |
+            ${{ matrix.arm }}.pt
+            ${{ matrix.arm }}.onnx
+            results.csv
+            train-${{ matrix.arm }}.log
+          retention-days: 30
