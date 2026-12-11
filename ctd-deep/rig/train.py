@@ -315,8 +315,8 @@ def main():
             opt.step()
             sched.step()
             if step % args.log_every == 0 or step == 1:
-                rec = {"step": step, "loss": round(float(loss), 4),
-                       "bce": round(float(bce), 4), "lr": opt.param_groups[0]["lr"],
+                rec = {"step": step, "loss": round(float(loss.detach()), 4),
+                       "bce": round(float(bce.detach()), 4), "lr": opt.param_groups[0]["lr"],
                        "elapsed_s": round(time.perf_counter() - t0, 1)}
                 lf.write(json.dumps(rec) + "\n"); lf.flush()
                 print(rec, flush=True)
