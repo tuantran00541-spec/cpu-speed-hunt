@@ -137,12 +137,14 @@ def build_sppfcut(start_pt, yaml_out, out):
         sd_new[".".join(parts)] = v
     print(f"remapped {len(sd_new)} tensors, dropped {len(dropped)} SPPF tensors")
     assert dropped, "no SPPF tensors found in start weights"
-    # NOTE (Worker B2 fix 2026-12-11): the old assert
-    #   all(not k.startswith(f"model.{sppf_idx}.") for k in sd_new)
-    # is WRONG — remapped layer sppf_idx+1 keys legitimately land on
-    # model.<sppf_idx>.* (old model.10.* -> model.9.*). The real invariant is
-    # that none of the DROPPED SPPF keys survive in the new dict.
-    assert not (set(dropped) & set(sd_new)), "SPPF keys leaked into remapped dict"
+    # NOTE (Worker B2 fix 2, 2026-12-11): name-based asserts on model.<sppf_idx>.*
+    # are BOTH wrong — remapped layer sppf_idx+1 keys legitimately REUSE the
+    # dropped SPPF key names (old model.10.cv1.* -> model.9.cv1.*, the new
+    # layer 9 IS the old layer 10). The dropped keys were never inserted, so
+    # no leak is possible by construction. The real invariant is the count
+    # plus the strict load_state_dict below (missing=0, unexpected=0).
+    assert len(sd_new) == len(sd_old) - len(dropped), \
+        f"remap lost/added tensors: {len(sd_new)} != {len(sd_old)} - {len(dropped)}"
     missing, unexpected = m.model.load_state_dict(sd_new, strict=False)
     print(f"load_state_dict: missing={len(missing)} unexpected={len(unexpected)}")
     if missing:
