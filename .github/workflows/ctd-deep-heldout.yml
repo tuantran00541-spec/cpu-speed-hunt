@@ -1,0 +1,123 @@
+name: CTD deep-weight held-out eval + prob maps
+
+# Worker B: (1) RAW eval of V1/V2 + 5 FT variants on Worker A's 42
+# held-out samples (never in FT training; polarity-aware masks), and
+# (2) prob-map dumps (scale 1.0 + 0.5) for V1/A_FT/B_FT on the 65 set,
+# for the learnable scale gate (variant f) + credits/narration inspection.
+# Manual dispatch only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      a_run:
+        type: number
+        default: 48725742650
+      b_run:
+        type: number
+        default: 48726570599
+      c_run:
+        type: number
+        default: 48725763483
+      c2_run:
+        type: number
+        default: 48725775890
+      d_run:
+        type: number
+        default: 48725787840
+
+env:
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  heldout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ctd-deep-weights
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install onnxruntime numpy pillow opencv-python-headless
+
+      - name: Fetch models (V1/V2 releases + 5 FT artifacts, ONNX only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          A_RUN: ${{ inputs.a_run }}
+          B_RUN: ${{ inputs.b_run }}
+          C_RUN: ${{ inputs.c_run }}
+          C2_RUN: ${{ inputs.c2_run }}
+          D_RUN: ${{ inputs.d_run }}
+        run: |
+          mkdir -p eval_models
+          curl -sL -o eval_models/v1_baseline.onnx \
+            https://github.com/tuantran00541-spec/manga-translator/releases/download/models-v1/ctd_seg.onnx
+          echo "aaa8af9ae07709082f54794b3d7a9918  eval_models/v1_baseline.onnx" | md5sum -c -
+          curl -sL -o eval_models/v2_d4res_off.onnx \
+            https://github.com/tuantran00541-spec/cpu-speed-hunt/releases/download/ctd-v2/v2_d4res_off.onnx
+          echo "c06e98fd6c3ba380f8dd7aaab36f6f2c  eval_models/v2_d4res_off.onnx" | md5sum -c -
+          cd ctd-deep
+          python - <<'EOF'
+          import json, os, subprocess, zipfile
+          from pathlib import Path
+          runs = {"A_FT": os.environ["A_RUN"], "B_FT": os.environ["B_RUN"],
+                  "C_FT": os.environ["C_RUN"], "C2_FT": os.environ["C2_RUN"],
+                  "D_FT": os.environ["D_RUN"]}
+          onnx_in_zip = {"A_FT": "models/a_s0.onnx", "B_FT": "models/b_s0.onnx",
+                         "C_FT": "models/c_s0.onnx", "C2_FT": "models/c2_s0.onnx",
+                         "D_FT": "models/d_s0.onnx"}
+          for key, run_id in runs.items():
+              arts = json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/tuantran00541-spec/cpu-speed-hunt/actions/runs/{run_id}/artifacts"],
+                  text=True))["artifacts"]
+              art = [a for a in arts if a["name"].endswith("-s0")][0]
+              subprocess.check_call(["curl", "-sL", "-H", f"Authorization: Bearer {os.environ['GH_TOKEN']}",
+                                     "-o", f"/tmp/{key}.zip", art["archive_download_url"]])
+              with zipfile.ZipFile(f"/tmp/{key}.zip") as z:
+                  z.extract(onnx_in_zip[key], "/tmp")
+              Path(f"../eval_models/{key}.onnx").write_bytes(
+                  Path(f"/tmp/{onnx_in_zip[key]}").read_bytes())
+              print(key, "ok")
+          EOF
+
+      - name: Raw eval on held-out 42 (V1, V2, 5 FT)
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/heldout42 CTD_WORK=data/heldout42/ext11 \
+            python eval/eval_raw.py \
+            --variants V1=../eval_models/v1_baseline.onnx V2=../eval_models/v2_d4res_off.onnx \
+              A_FT=../eval_models/A_FT.onnx B_FT=../eval_models/B_FT.onnx \
+              C_FT=../eval_models/C_FT.onnx C2_FT=../eval_models/C2_FT.onnx \
+              D_FT=../eval_models/D_FT.onnx \
+            --out eval_raw_heldout42.json
+
+      - name: Dump prob maps on 65 set (V1, A_FT, B_FT)
+        run: |
+          cd ctd-deep
+          for m in V1:v1_baseline A_FT:A_FT B_FT:B_FT; do
+            name="${m%%:*}"; file="${m##*:}"
+            CTD_TEST=data/eval65/orig54 CTD_WORK=data/eval65/ext11 \
+              python eval/dump_prob_maps.py --onnx ../eval_models/$file.onnx \
+              --out maps65_$name.npz
+          done
+          ls -la maps65_*.npz
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctd-heldout-maps
+          path: |
+            ctd-deep/eval_raw_heldout42.json
+            ctd-deep/maps65_V1.npz
+            ctd-deep/maps65_A_FT.npz
+            ctd-deep/maps65_B_FT.npz
+          retention-days: 30
