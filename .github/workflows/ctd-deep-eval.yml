@@ -1,0 +1,147 @@
+name: CTD deep-weight eval
+
+# Worker B (ctd-deep-weights): raw + app-mode eval of the fine-tuned CTD
+# variants on the 65-sample set (orig54 + ext11), on a free GH runner.
+# Variants come from the train-run artifacts (by run id); V1 is fetched
+# from the public release URL. V2 is NOT re-measured here: its numbers are
+# reused from model-tuning-apply/work/ctd/results/raw_apply.json (same
+# method, same 65 samples) and cited in the report.
+# Manual dispatch only; never runs on push/PR.
+
+on:
+  workflow_dispatch:
+    inputs:
+      a_run:
+        description: "train run id for variant a"
+        type: number
+        default: 48725742650
+      b_run:
+        description: "train run id for variant b"
+        type: number
+        default: 48726570599
+      c_run:
+        description: "train run id for variant c"
+        type: number
+        default: 48725763483
+      c2_run:
+        description: "train run id for variant c2"
+        type: number
+        default: 48725775890
+      d_run:
+        description: "train run id for variant d"
+        type: number
+        default: 48725787840
+
+env:
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ctd-deep-weights
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install onnxruntime numpy pillow opencv-python-headless
+
+      - name: Fetch models (V1 release + 5 FT artifacts, ONNX only)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          A_RUN: ${{ inputs.a_run }}
+          B_RUN: ${{ inputs.b_run }}
+          C_RUN: ${{ inputs.c_run }}
+          C2_RUN: ${{ inputs.c2_run }}
+          D_RUN: ${{ inputs.d_run }}
+        run: |
+          mkdir -p eval_models
+          curl -sL -o eval_models/v1_baseline.onnx \
+            https://github.com/tuantran00541-spec/manga-translator/releases/download/models-v1/ctd_seg.onnx
+          echo "aaa8af9ae07709082f54794b3d7a9918  eval_models/v1_baseline.onnx" | md5sum -c -
+          cd ctd-deep
+          python - <<'EOF'
+          import json, os, subprocess, zipfile
+          from pathlib import Path
+          runs = {"A_FT": os.environ["A_RUN"], "B_FT": os.environ["B_RUN"],
+                  "C_FT": os.environ["C_RUN"], "C2_FT": os.environ["C2_RUN"],
+                  "D_FT": os.environ["D_RUN"]}
+          # map variant key -> artifact onnx path inside the zip
+          onnx_in_zip = {"A_FT": "models/a_s0.onnx", "B_FT": "models/b_s0.onnx",
+                         "C_FT": "models/c_s0.onnx", "C2_FT": "models/c2_s0.onnx",
+                         "D_FT": "models/d_s0.onnx"}
+          for key, run_id in runs.items():
+              arts = json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/tuantran00541-spec/cpu-speed-hunt/actions/runs/{run_id}/artifacts"],
+                  text=True))["artifacts"]
+              art = [a for a in arts if a["name"].endswith("-s0")][0]
+              url = art["archive_download_url"]
+              subprocess.check_call(["curl", "-sL", "-H", f"Authorization: Bearer {os.environ['GH_TOKEN']}",
+                                     "-o", f"/tmp/{key}.zip", url])
+              with zipfile.ZipFile(f"/tmp/{key}.zip") as z:
+                  z.extract(onnx_in_zip[key], "/tmp")
+              Path(f"../eval_models/{key}.onnx").write_bytes(
+                  Path(f"/tmp/{onnx_in_zip[key]}").read_bytes())
+              print(key, "ok", Path(f"../eval_models/{key}.onnx").stat().st_size)
+          EOF
+          ls -la ../eval_models/
+
+      - name: Raw eval (65 samples, 2 scales)
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/eval65/orig54 CTD_WORK=data/eval65/ext11 \
+            python eval/eval_raw.py \
+            --variants V1=../eval_models/v1_baseline.onnx \
+              A_FT=../eval_models/A_FT.onnx B_FT=../eval_models/B_FT.onnx \
+              C_FT=../eval_models/C_FT.onnx C2_FT=../eval_models/C2_FT.onnx \
+              D_FT=../eval_models/D_FT.onnx \
+            --out eval_raw_s0.json
+
+      - name: App eval (65 samples, letter_mask default policy)
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/eval65/orig54 CTD_WORK=data/eval65/ext11 \
+          CTD_PAGE_DIR=data/eval65/pages MANGA_MAIN=app_vendor \
+            python eval/eval_app.py \
+            --variants V1=../eval_models/v1_baseline.onnx \
+              A_FT=../eval_models/A_FT.onnx B_FT=../eval_models/B_FT.onnx \
+              C_FT=../eval_models/C_FT.onnx C2_FT=../eval_models/C2_FT.onnx \
+              D_FT=../eval_models/D_FT.onnx \
+            --out eval_app_s0.json
+
+      - name: Synth-val eval (100 held-out synthetic, scale 1.0)
+        run: |
+          cd ctd-deep
+          CTD_SYNTH=data/synth python eval/eval_synth.py \
+            --variants V1=../eval_models/v1_baseline.onnx \
+              A_FT=../eval_models/A_FT.onnx B_FT=../eval_models/B_FT.onnx \
+              C_FT=../eval_models/C_FT.onnx C2_FT=../eval_models/C2_FT.onnx \
+              D_FT=../eval_models/D_FT.onnx \
+            --out eval_synth_s0.json
+
+      - name: Aggregate tables
+        run: |
+          cd ctd-deep
+          python eval/aggregate.py --raw eval_raw_s0.json --app eval_app_s0.json --out eval_summary_s0.md
+          cat eval_summary_s0.md
+
+      - name: Upload eval artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctd-eval-s0
+          path: |
+            ctd-deep/eval_raw_s0.json
+            ctd-deep/eval_app_s0.json
+            ctd-deep/eval_synth_s0.json
+            ctd-deep/eval_summary_s0.md
+          retention-days: 30
