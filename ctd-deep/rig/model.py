@@ -264,6 +264,9 @@ def load_onnx_weights(model: CTDSeg, onnx_path: str, strict=True):
             skipped.append(t.name)
             continue
         attr, kind = _ONNX_MAP[t.name]
+        if attr in ("c433", "c435") and not model.d4res:
+            skipped.append(t.name)  # structurally removed in d4res=False
+            continue
         mod = getattr(model, attr)
         arr = numpy_helper.to_array(t)
         ten = torch.from_numpy(arr)
