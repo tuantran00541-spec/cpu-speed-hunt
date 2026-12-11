@@ -1,0 +1,115 @@
+name: CTD deep-weight eval one variant
+
+# Worker B: raw+app eval (65 set) + raw held-out 42 for ONE trained variant
+# from a train-run artifact, vs V1. Manual dispatch only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "train run id"
+        type: number
+        required: true
+      inner_onnx:
+        description: "onnx path inside artifact zip"
+        type: string
+        default: models/e_s0.onnx
+      name:
+        description: "variant display name"
+        type: string
+        default: E_FT
+
+env:
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  eval-one:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ctd-deep-weights
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install onnxruntime numpy pillow opencv-python-headless
+
+      - name: Fetch models (V1 release + variant artifact)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_ID: ${{ inputs.run_id }}
+          INNER: ${{ inputs.inner_onnx }}
+          VNAME: ${{ inputs.name }}
+        run: |
+          mkdir -p eval_models
+          curl -sL -o eval_models/v1_baseline.onnx \
+            https://github.com/tuantran00541-spec/manga-translator/releases/download/models-v1/ctd_seg.onnx
+          echo "aaa8af9ae07709082f54794b3d7a9918  eval_models/v1_baseline.onnx" | md5sum -c -
+          cd ctd-deep
+          python - <<'EOF'
+          import json, os, subprocess, zipfile
+          from pathlib import Path
+          arts = json.loads(subprocess.check_output(
+              ["gh", "api", f"repos/tuantran00541-spec/cpu-speed-hunt/actions/runs/{os.environ['RUN_ID']}/artifacts"],
+              text=True))["artifacts"]
+          art = arts[0]
+          subprocess.check_call(["curl", "-sL", "-H", f"Authorization: Bearer {os.environ['GH_TOKEN']}",
+                                 "-o", "/tmp/var.zip", art["archive_download_url"]])
+          with zipfile.ZipFile("/tmp/var.zip") as z:
+              print(z.namelist())
+              z.extract(os.environ["INNER"], "/tmp")
+          Path(f"../eval_models/{os.environ['VNAME']}.onnx").write_bytes(
+              Path(f"/tmp/{os.environ['INNER']}").read_bytes())
+          print("ok")
+          EOF
+          md5sum ../eval_models/*.onnx; ls -la ../eval_models/
+
+      - name: Raw eval 65
+        env:
+          VNAME: ${{ inputs.name }}
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/eval65/orig54 CTD_WORK=data/eval65/ext11 \
+            python eval/eval_raw.py \
+            --variants V1=../eval_models/v1_baseline.onnx $VNAME=../eval_models/$VNAME.onnx \
+            --out eval_raw_one.json
+
+      - name: Raw eval held-out 42
+        env:
+          VNAME: ${{ inputs.name }}
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/heldout42 CTD_WORK=data/heldout42/ext11 \
+            python eval/eval_raw.py \
+            --variants V1=../eval_models/v1_baseline.onnx $VNAME=../eval_models/$VNAME.onnx \
+            --out eval_raw_one_heldout42.json
+
+      - name: App eval 65
+        env:
+          VNAME: ${{ inputs.name }}
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/eval65/orig54 CTD_WORK=data/eval65/ext11 \
+          CTD_PAGE_DIR=data/eval65/pages MANGA_MAIN=app_vendor \
+            python eval/eval_app.py \
+            --variants V1=../eval_models/v1_baseline.onnx $VNAME=../eval_models/$VNAME.onnx \
+            --out eval_app_one.json
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctd-eval-one-${{ inputs.name }}
+          path: |
+            ctd-deep/eval_raw_one.json
+            ctd-deep/eval_raw_one_heldout42.json
+            ctd-deep/eval_app_one.json
+          retention-days: 30
