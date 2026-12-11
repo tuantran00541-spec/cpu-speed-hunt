@@ -1,0 +1,1619 @@
+{
+ "name": "ctd-real-test-v1",
+ "ink_rule": "gray < max(20, median(gray in GT box) - 25)",
+ "crop_rule": "first_rect: pad = max(8, 0.25*box_h), clipped to page",
+ "metric": "coverage = frac ink pixels with prob > 0.3; screentone metric FP = frac area prob > 0.3",
+ "counts": {
+  "single": 4,
+  "other": 1,
+  "glow": 6,
+  "credits": 5,
+  "dialogue_edge": 4,
+  "sfx": 8,
+  "dialogue": 10,
+  "narration": 5,
+  "small": 3,
+  "screentone": 5,
+  "flatwhite": 3,
+  "total": 54,
+  "probe10": 10
+ },
+ "entries": [
+  {
+   "id": "cha-000_0_single",
+   "type": "single",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-000.webp",
+    "gt_box": [
+     975,
+     180,
+     1010,
+     285
+    ],
+    "gt_index": 0,
+    "gt_type": "single"
+   },
+   "crop_rect": [
+    949,
+    154,
+    1036,
+    311
+   ],
+   "crop_path": "data/cha-000_0_single_crop.png",
+   "mask_path": "data/cha-000_0_single_mask.png",
+   "ink_px": 1320,
+   "crop_size": [
+    87,
+    157
+   ],
+   "note": "probe10: chapter number",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-000_1_other",
+   "type": "other",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-000.webp",
+    "gt_box": [
+     545,
+     330,
+     905,
+     385
+    ],
+    "gt_index": 1,
+    "gt_type": "other"
+   },
+   "crop_rect": [
+    532,
+    317,
+    918,
+    398
+   ],
+   "crop_path": "data/cha-000_1_other_crop.png",
+   "mask_path": "data/cha-000_1_other_mask.png",
+   "ink_px": 8749,
+   "crop_size": [
+    386,
+    81
+   ],
+   "note": "probe10: title banner",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-000_2_glow",
+   "type": "glow",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-000.webp",
+    "gt_box": [
+     185,
+     495,
+     345,
+     535
+    ],
+    "gt_index": 2,
+    "gt_type": "glow"
+   },
+   "crop_rect": [
+    175,
+    485,
+    355,
+    545
+   ],
+   "crop_path": "data/cha-000_2_glow_crop.png",
+   "mask_path": "data/cha-000_2_glow_mask.png",
+   "ink_px": 1861,
+   "crop_size": [
+    180,
+    60
+   ],
+   "note": "probe10: AsuraScans logo text",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-000_5_other",
+   "type": "credits",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-000.webp",
+    "gt_box": [
+     525,
+     445,
+     755,
+     505
+    ],
+    "gt_index": 5,
+    "gt_type": "other"
+   },
+   "crop_rect": [
+    510,
+    430,
+    770,
+    520
+   ],
+   "crop_path": "data/cha-000_5_other_crop.png",
+   "mask_path": "data/cha-000_5_other_mask.png",
+   "ink_px": 3572,
+   "crop_size": [
+    260,
+    90
+   ],
+   "note": "probe10: credit TL SHOUNEN",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-006_0_dialogue",
+   "type": "dialogue_edge",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     165,
+     110,
+     420,
+     280
+    ],
+    "gt_index": 0,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    123,
+    68,
+    462,
+    322
+   ],
+   "crop_path": "data/cha-006_0_dialogue_crop.png",
+   "mask_path": "data/cha-006_0_dialogue_mask.png",
+   "ink_px": 7969,
+   "crop_size": [
+    339,
+    254
+   ],
+   "note": "probe10: bubble cut by top edge of page",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-006_1_sfx",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     15,
+     380,
+     360,
+     905
+    ],
+    "gt_index": 1,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    0,
+    249,
+    491,
+    1036
+   ],
+   "crop_path": "data/cha-006_1_sfx_crop.png",
+   "mask_path": "data/cha-006_1_sfx_mask.png",
+   "ink_px": 74055,
+   "crop_size": [
+    491,
+    787
+   ],
+   "note": "probe10: large Korean SFX",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-006_2_sfx",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     440,
+     1180,
+     890,
+     1760
+    ],
+    "gt_index": 2,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    295,
+    1035,
+    900,
+    1905
+   ],
+   "crop_path": "data/cha-006_2_sfx_crop.png",
+   "mask_path": "data/cha-006_2_sfx_mask.png",
+   "ink_px": 59149,
+   "crop_size": [
+    605,
+    870
+   ],
+   "note": "probe10: large Korean SFX",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-006_3_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     185,
+     1940,
+     700,
+     2200
+    ],
+    "gt_index": 3,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    120,
+    1875,
+    765,
+    2265
+   ],
+   "crop_path": "data/cha-006_3_dialogue_crop.png",
+   "mask_path": "data/cha-006_3_dialogue_mask.png",
+   "ink_px": 40521,
+   "crop_size": [
+    645,
+    390
+   ],
+   "note": "probe10",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-006_4_narration",
+   "type": "narration",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     165,
+     2700,
+     745,
+     2960
+    ],
+    "gt_index": 4,
+    "gt_type": "narration"
+   },
+   "crop_rect": [
+    100,
+    2635,
+    810,
+    3025
+   ],
+   "crop_path": "data/cha-006_4_narration_crop.png",
+   "mask_path": "data/cha-006_4_narration_mask.png",
+   "ink_px": 68814,
+   "crop_size": [
+    710,
+    390
+   ],
+   "note": "probe10: white text over pagoda",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-006_10_small",
+   "type": "small",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     500,
+     7810,
+     580,
+     7865
+    ],
+    "gt_index": 10,
+    "gt_type": "small"
+   },
+   "crop_rect": [
+    487,
+    7797,
+    593,
+    7878
+   ],
+   "crop_path": "data/cha-006_10_small_crop.png",
+   "mask_path": "data/cha-006_10_small_mask.png",
+   "ink_px": 1772,
+   "crop_size": [
+    106,
+    81
+   ],
+   "note": "probe10: small Korean SFX",
+   "subset": [
+    "probe10"
+   ]
+  },
+  {
+   "id": "cha-006_9_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     190,
+     7080,
+     620,
+     7260
+    ],
+    "gt_index": 9,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    145,
+    7035,
+    665,
+    7305
+   ],
+   "crop_path": "data/cha-006_9_dialogue_crop.png",
+   "mask_path": "data/cha-006_9_dialogue_mask.png",
+   "ink_px": 2513,
+   "crop_size": [
+    520,
+    270
+   ],
+   "note": "thought bubble"
+  },
+  {
+   "id": "cha-006_11_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     280,
+     8500,
+     620,
+     8710
+    ],
+    "gt_index": 11,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    228,
+    8448,
+    672,
+    8762
+   ],
+   "crop_path": "data/cha-006_11_dialogue_crop.png",
+   "mask_path": "data/cha-006_11_dialogue_mask.png",
+   "ink_px": 15923,
+   "crop_size": [
+    444,
+    314
+   ],
+   "note": "thought bubble"
+  },
+  {
+   "id": "cha-018_1_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-018.webp",
+    "gt_box": [
+     365,
+     240,
+     615,
+     360
+    ],
+    "gt_index": 1,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    335,
+    210,
+    645,
+    390
+   ],
+   "crop_path": "data/cha-018_1_dialogue_crop.png",
+   "mask_path": "data/cha-018_1_dialogue_mask.png",
+   "ink_px": 6645,
+   "crop_size": [
+    310,
+    180
+   ],
+   "note": ""
+  },
+  {
+   "id": "cha-018_5_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-018.webp",
+    "gt_box": [
+     305,
+     1500,
+     615,
+     1610
+    ],
+    "gt_index": 5,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    278,
+    1473,
+    642,
+    1637
+   ],
+   "crop_path": "data/cha-018_5_dialogue_crop.png",
+   "mask_path": "data/cha-018_5_dialogue_mask.png",
+   "ink_px": 3645,
+   "crop_size": [
+    364,
+    164
+   ],
+   "note": ""
+  },
+  {
+   "id": "chc-003_0_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-003.webp",
+    "gt_box": [
+     165,
+     130,
+     455,
+     280
+    ],
+    "gt_index": 0,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    128,
+    93,
+    492,
+    317
+   ],
+   "crop_path": "data/chc-003_0_dialogue_crop.png",
+   "mask_path": "data/chc-003_0_dialogue_mask.png",
+   "ink_px": 7868,
+   "crop_size": [
+    364,
+    224
+   ],
+   "note": ""
+  },
+  {
+   "id": "chc-003_6_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-003.webp",
+    "gt_box": [
+     280,
+     1900,
+     590,
+     2080
+    ],
+    "gt_index": 6,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    235,
+    1855,
+    635,
+    2125
+   ],
+   "crop_path": "data/chc-003_6_dialogue_crop.png",
+   "mask_path": "data/chc-003_6_dialogue_mask.png",
+   "ink_px": 12518,
+   "crop_size": [
+    400,
+    270
+   ],
+   "note": ""
+  },
+  {
+   "id": "chc-014_2_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-014.webp",
+    "gt_box": [
+     355,
+     1070,
+     725,
+     1240
+    ],
+    "gt_index": 2,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    313,
+    1028,
+    767,
+    1282
+   ],
+   "crop_path": "data/chc-014_2_dialogue_crop.png",
+   "mask_path": "data/chc-014_2_dialogue_mask.png",
+   "ink_px": 11921,
+   "crop_size": [
+    454,
+    254
+   ],
+   "note": ""
+  },
+  {
+   "id": "chc-018_1_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-018.webp",
+    "gt_box": [
+     195,
+     1340,
+     685,
+     1620
+    ],
+    "gt_index": 1,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    125,
+    1270,
+    755,
+    1690
+   ],
+   "crop_path": "data/chc-018_1_dialogue_crop.png",
+   "mask_path": "data/chc-018_1_dialogue_mask.png",
+   "ink_px": 29711,
+   "crop_size": [
+    630,
+    420
+   ],
+   "note": ""
+  },
+  {
+   "id": "surv-008_3_dialogue",
+   "type": "dialogue",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-008.webp",
+    "gt_box": [
+     425,
+     2080,
+     630,
+     2240
+    ],
+    "gt_index": 3,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    385,
+    2040,
+    670,
+    2280
+   ],
+   "crop_path": "data/surv-008_3_dialogue_crop.png",
+   "mask_path": "data/surv-008_3_dialogue_mask.png",
+   "ink_px": 7463,
+   "crop_size": [
+    285,
+    240
+   ],
+   "note": "INDIVIDUAL FILTERING...? WHAT'S THAT?"
+  },
+  {
+   "id": "cha-018_0_dialogue",
+   "type": "dialogue_edge",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-018.webp",
+    "gt_box": [
+     95,
+     8,
+     555,
+     130
+    ],
+    "gt_index": 0,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    65,
+    0,
+    585,
+    160
+   ],
+   "crop_path": "data/cha-018_0_dialogue_crop.png",
+   "mask_path": "data/cha-018_0_dialogue_mask.png",
+   "ink_px": 14326,
+   "crop_size": [
+    520,
+    160
+   ],
+   "note": "bubble cut by top edge of page"
+  },
+  {
+   "id": "surv-013_20_dialogue",
+   "type": "dialogue_edge",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-013.webp",
+    "gt_box": [
+     290,
+     15880,
+     450,
+     16000
+    ],
+    "gt_index": 20,
+    "gt_type": "dialogue"
+   },
+   "crop_rect": [
+    260,
+    15850,
+    480,
+    16000
+   ],
+   "crop_path": "data/surv-013_20_dialogue_crop.png",
+   "mask_path": "data/surv-013_20_dialogue_mask.png",
+   "ink_px": 1516,
+   "crop_size": [
+    220,
+    150
+   ],
+   "note": "bubble text cut at page bottom, only 'SO I' fully visible"
+  },
+  {
+   "id": "surv-002_5_edge",
+   "type": "dialogue_edge",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-002.webp",
+    "gt_box": [
+     0,
+     2460,
+     900,
+     2820
+    ],
+    "gt_index": 5,
+    "gt_type": "edge"
+   },
+   "crop_rect": [
+    0,
+    2370,
+    900,
+    2910
+   ],
+   "crop_path": "data/surv-002_5_edge_crop.png",
+   "mask_path": "data/surv-002_5_edge_mask.png",
+   "ink_px": 112773,
+   "crop_size": [
+    900,
+    540
+   ],
+   "note": "GT type 'edge': system window text, cut at left and right page edges"
+  },
+  {
+   "id": "cha-000_3_glow",
+   "type": "glow",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-000.webp",
+    "gt_box": [
+     245,
+     590,
+     410,
+     640
+    ],
+    "gt_index": 3,
+    "gt_type": "glow"
+   },
+   "crop_rect": [
+    233,
+    578,
+    422,
+    652
+   ],
+   "crop_path": "data/cha-000_3_glow_crop.png",
+   "mask_path": "data/cha-000_3_glow_mask.png",
+   "ink_px": 4493,
+   "crop_size": [
+    189,
+    74
+   ],
+   "note": "Discord link"
+  },
+  {
+   "id": "cha-006_6_glow",
+   "type": "glow",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     550,
+     4155,
+     640,
+     4205
+    ],
+    "gt_index": 6,
+    "gt_type": "glow"
+   },
+   "crop_rect": [
+    538,
+    4143,
+    652,
+    4217
+   ],
+   "crop_path": "data/cha-006_6_glow_crop.png",
+   "mask_path": "data/cha-006_6_glow_mask.png",
+   "ink_px": 4332,
+   "crop_size": [
+    114,
+    74
+   ],
+   "note": "glowing gold word HIDDEN on chest"
+  },
+  {
+   "id": "chc-003_15_glow",
+   "type": "glow",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-003.webp",
+    "gt_box": [
+     290,
+     9930,
+     610,
+     10300
+    ],
+    "gt_index": 15,
+    "gt_type": "glow"
+   },
+   "crop_rect": [
+    198,
+    9838,
+    702,
+    10392
+   ],
+   "crop_path": "data/chc-003_15_glow_crop.png",
+   "mask_path": "data/chc-003_15_glow_mask.png",
+   "ink_px": 25202,
+   "crop_size": [
+    504,
+    554
+   ],
+   "note": "blue glowing Korean SFX"
+  },
+  {
+   "id": "surv-008_0_glow",
+   "type": "glow",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-008.webp",
+    "gt_box": [
+     45,
+     60,
+     775,
+     280
+    ],
+    "gt_index": 0,
+    "gt_type": "glow"
+   },
+   "crop_rect": [
+    0,
+    5,
+    830,
+    335
+   ],
+   "crop_path": "data/surv-008_0_glow_crop.png",
+   "mask_path": "data/surv-008_0_glow_mask.png",
+   "ink_px": 70454,
+   "crop_size": [
+    830,
+    330
+   ],
+   "note": "system text with glow"
+  },
+  {
+   "id": "surv-009_9_glow",
+   "type": "glow",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-009.webp",
+    "gt_box": [
+     35,
+     12200,
+     300,
+     12460
+    ],
+    "gt_index": 9,
+    "gt_type": "glow"
+   },
+   "crop_rect": [
+    0,
+    12135,
+    365,
+    12525
+   ],
+   "crop_path": "data/surv-009_9_glow_crop.png",
+   "mask_path": "data/surv-009_9_glow_mask.png",
+   "ink_px": 30811,
+   "crop_size": [
+    365,
+    390
+   ],
+   "note": "large glowing white SFX"
+  },
+  {
+   "id": "cha-000_6_other",
+   "type": "credits",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-000.webp",
+    "gt_box": [
+     835,
+     445,
+     1060,
+     505
+    ],
+    "gt_index": 6,
+    "gt_type": "other"
+   },
+   "crop_rect": [
+    820,
+    430,
+    1075,
+    520
+   ],
+   "crop_path": "data/cha-000_6_other_crop.png",
+   "mask_path": "data/cha-000_6_other_mask.png",
+   "ink_px": 2994,
+   "crop_size": [
+    255,
+    90
+   ],
+   "note": "credit PR LIICH"
+  },
+  {
+   "id": "cha-000_7_other",
+   "type": "credits",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-000.webp",
+    "gt_box": [
+     540,
+     540,
+     730,
+     600
+    ],
+    "gt_index": 7,
+    "gt_type": "other"
+   },
+   "crop_rect": [
+    525,
+    525,
+    745,
+    615
+   ],
+   "crop_path": "data/cha-000_7_other_crop.png",
+   "mask_path": "data/cha-000_7_other_mask.png",
+   "ink_px": 5529,
+   "crop_size": [
+    220,
+    90
+   ],
+   "note": "credit CL NAZA"
+  },
+  {
+   "id": "cha-000_8_other",
+   "type": "credits",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-000.webp",
+    "gt_box": [
+     755,
+     540,
+     950,
+     600
+    ],
+    "gt_index": 8,
+    "gt_type": "other"
+   },
+   "crop_rect": [
+    740,
+    525,
+    965,
+    615
+   ],
+   "crop_path": "data/cha-000_8_other_crop.png",
+   "mask_path": "data/cha-000_8_other_mask.png",
+   "ink_px": 2780,
+   "crop_size": [
+    225,
+    90
+   ],
+   "note": "credit RD NAZA"
+  },
+  {
+   "id": "chc-000_6_other",
+   "type": "credits",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-000.webp",
+    "gt_box": [
+     530,
+     445,
+     760,
+     505
+    ],
+    "gt_index": 6,
+    "gt_type": "other"
+   },
+   "crop_rect": [
+    515,
+    430,
+    775,
+    520
+   ],
+   "crop_path": "data/chc-000_6_other_crop.png",
+   "mask_path": "data/chc-000_6_other_mask.png",
+   "ink_px": 3183,
+   "crop_size": [
+    260,
+    90
+   ],
+   "note": "credit TL SHOUNEN"
+  },
+  {
+   "id": "cha-029_1_small",
+   "type": "small",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-029.webp",
+    "gt_box": [
+     690,
+     2700,
+     870,
+     2730
+    ],
+    "gt_index": 1,
+    "gt_type": "small"
+   },
+   "crop_rect": [
+    682,
+    2692,
+    878,
+    2738
+   ],
+   "crop_path": "data/cha-029_1_small_crop.png",
+   "mask_path": "data/cha-029_1_small_mask.png",
+   "ink_px": 235,
+   "crop_size": [
+    196,
+    46
+   ],
+   "note": "Korean credit"
+  },
+  {
+   "id": "chc-018_6_small",
+   "type": "small",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-018.webp",
+    "gt_box": [
+     430,
+     4410,
+     540,
+     4460
+    ],
+    "gt_index": 6,
+    "gt_type": "small"
+   },
+   "crop_rect": [
+    418,
+    4398,
+    552,
+    4472
+   ],
+   "crop_path": "data/chc-018_6_small_crop.png",
+   "mask_path": "data/chc-018_6_small_mask.png",
+   "ink_px": 300,
+   "crop_size": [
+    134,
+    74
+   ],
+   "note": "small Korean SFX above head"
+  },
+  {
+   "id": "chc-014_1_single",
+   "type": "single",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-014.webp",
+    "gt_box": [
+     180,
+     660,
+     240,
+     730
+    ],
+    "gt_index": 1,
+    "gt_type": "single"
+   },
+   "crop_rect": [
+    163,
+    643,
+    257,
+    747
+   ],
+   "crop_path": "data/chc-014_1_single_crop.png",
+   "mask_path": "data/chc-014_1_single_mask.png",
+   "ink_px": 541,
+   "crop_size": [
+    94,
+    104
+   ],
+   "note": "yellow evidence marker 5"
+  },
+  {
+   "id": "chc-014_8_single",
+   "type": "single",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-014.webp",
+    "gt_box": [
+     575,
+     4450,
+     605,
+     4650
+    ],
+    "gt_index": 8,
+    "gt_type": "single"
+   },
+   "crop_rect": [
+    525,
+    4400,
+    655,
+    4700
+   ],
+   "crop_path": "data/chc-014_8_single_crop.png",
+   "mask_path": "data/chc-014_8_single_mask.png",
+   "ink_px": 1304,
+   "crop_size": [
+    130,
+    300
+   ],
+   "note": "! in shout bubble"
+  },
+  {
+   "id": "surv-004_5_single",
+   "type": "single",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-004.webp",
+    "gt_box": [
+     335,
+     2940,
+     440,
+     3120
+    ],
+    "gt_index": 5,
+    "gt_type": "single"
+   },
+   "crop_rect": [
+    290,
+    2895,
+    485,
+    3165
+   ],
+   "crop_path": "data/surv-004_5_single_crop.png",
+   "mask_path": "data/surv-004_5_single_mask.png",
+   "ink_px": 7496,
+   "crop_size": [
+    195,
+    270
+   ],
+   "note": "single digit on palm"
+  },
+  {
+   "id": "chc-018_16_sfx",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-018.webp",
+    "gt_box": [
+     295,
+     8800,
+     425,
+     8880
+    ],
+    "gt_index": 16,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    275,
+    8780,
+    445,
+    8900
+   ],
+   "crop_path": "data/chc-018_16_sfx_crop.png",
+   "mask_path": "data/chc-018_16_sfx_mask.png",
+   "ink_px": 7064,
+   "crop_size": [
+    170,
+    120
+   ],
+   "note": "small purple Korean SFX, h=80"
+  },
+  {
+   "id": "cha-012_2_sfx",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-012.webp",
+    "gt_box": [
+     195,
+     1220,
+     295,
+     1340
+    ],
+    "gt_index": 2,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    165,
+    1190,
+    325,
+    1370
+   ],
+   "crop_path": "data/cha-012_2_sfx_crop.png",
+   "mask_path": "data/cha-012_2_sfx_mask.png",
+   "ink_px": 5206,
+   "crop_size": [
+    160,
+    180
+   ],
+   "note": "Korean SFX, h=120"
+  },
+  {
+   "id": "cha-006_14_sfx",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     480,
+     11280,
+     795,
+     11860
+    ],
+    "gt_index": 14,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    335,
+    11135,
+    900,
+    12005
+   ],
+   "crop_path": "data/cha-006_14_sfx_crop.png",
+   "mask_path": "data/cha-006_14_sfx_mask.png",
+   "ink_px": 66342,
+   "crop_size": [
+    565,
+    870
+   ],
+   "note": "YAAAWN, diagonal, h=580"
+  },
+  {
+   "id": "chc-007_11_sfx",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-007.webp",
+    "gt_box": [
+     360,
+     7260,
+     800,
+     7980
+    ],
+    "gt_index": 11,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    180,
+    7080,
+    900,
+    8160
+   ],
+   "crop_path": "data/chc-007_11_sfx_crop.png",
+   "mask_path": "data/chc-007_11_sfx_mask.png",
+   "ink_px": 40803,
+   "crop_size": [
+    720,
+    1080
+   ],
+   "note": "blue diagonal SFX chain, spans segment boundary, h=720"
+  },
+  {
+   "id": "surv-012_4_sfx",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-012.webp",
+    "gt_box": [
+     80,
+     4040,
+     630,
+     5260
+    ],
+    "gt_index": 4,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    0,
+    3735,
+    900,
+    5565
+   ],
+   "crop_path": "data/surv-012_4_sfx_crop.png",
+   "mask_path": "data/surv-012_4_sfx_mask.png",
+   "ink_px": 142767,
+   "crop_size": [
+    900,
+    1830
+   ],
+   "note": "large black diagonal SFX column, h=1220"
+  },
+  {
+   "id": "chc-011_6_sfx",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-011.webp",
+    "gt_box": [
+     75,
+     8160,
+     770,
+     10150
+    ],
+    "gt_index": 6,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    0,
+    7663,
+    900,
+    10647
+   ],
+   "crop_path": "data/chc-011_6_sfx_crop.png",
+   "mask_path": "data/chc-011_6_sfx_mask.png",
+   "ink_px": 634247,
+   "crop_size": [
+    900,
+    2984
+   ],
+   "note": "diagonal chain of repeated Korean SFX, spans segment boundary, h=1990"
+  },
+  {
+   "id": "cha-006_5_narration",
+   "type": "narration",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     40,
+     3690,
+     410,
+     3910
+    ],
+    "gt_index": 5,
+    "gt_type": "narration"
+   },
+   "crop_rect": [
+    0,
+    3635,
+    465,
+    3965
+   ],
+   "crop_path": "data/cha-006_5_narration_crop.png",
+   "mask_path": "data/cha-006_5_narration_mask.png",
+   "ink_px": 29572,
+   "crop_size": [
+    465,
+    330
+   ],
+   "note": ""
+  },
+  {
+   "id": "cha-006_7_narration",
+   "type": "narration",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-006.webp",
+    "gt_box": [
+     300,
+     4300,
+     760,
+     4480
+    ],
+    "gt_index": 7,
+    "gt_type": "narration"
+   },
+   "crop_rect": [
+    255,
+    4255,
+    805,
+    4525
+   ],
+   "crop_path": "data/cha-006_7_narration_crop.png",
+   "mask_path": "data/cha-006_7_narration_mask.png",
+   "ink_px": 50750,
+   "crop_size": [
+    550,
+    270
+   ],
+   "note": "white text over art"
+  },
+  {
+   "id": "chc-007_1_narration",
+   "type": "narration",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-007.webp",
+    "gt_box": [
+     130,
+     1870,
+     570,
+     2020
+    ],
+    "gt_index": 1,
+    "gt_type": "narration"
+   },
+   "crop_rect": [
+    93,
+    1833,
+    607,
+    2057
+   ],
+   "crop_path": "data/chc-007_1_narration_crop.png",
+   "mask_path": "data/chc-007_1_narration_mask.png",
+   "ink_px": 16094,
+   "crop_size": [
+    514,
+    224
+   ],
+   "note": "system window, spans segment boundary"
+  },
+  {
+   "id": "chc-007_4_narration",
+   "type": "narration",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-007.webp",
+    "gt_box": [
+     120,
+     3500,
+     730,
+     3720
+    ],
+    "gt_index": 4,
+    "gt_type": "narration"
+   },
+   "crop_rect": [
+    65,
+    3445,
+    785,
+    3775
+   ],
+   "crop_path": "data/chc-007_4_narration_crop.png",
+   "mask_path": "data/chc-007_4_narration_mask.png",
+   "ink_px": 40229,
+   "crop_size": [
+    720,
+    330
+   ],
+   "note": "system window"
+  },
+  {
+   "id": "control_screentone",
+   "type": "screentone",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-lama-untapped/work/inputs/screentone_s40.png",
+    "region": [
+     0,
+     320,
+     512,
+     512
+    ]
+   },
+   "crop_rect": [
+    0,
+    320,
+    512,
+    512
+   ],
+   "crop_path": "data/control_screentone_crop.png",
+   "mask_path": "data/control_screentone_mask.png",
+   "ink_px": 0,
+   "crop_size": [
+    512,
+    192
+   ],
+   "note": "worker-B control v2: screentone_s40.png rows 320:512, text-free dots; max ink component 29px",
+   "subset": [
+    "control"
+   ]
+  },
+  {
+   "id": "tone_screentone_s20",
+   "type": "screentone",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-lama-untapped/work/inputs/screentone_s20.png",
+    "region": [
+     0,
+     320,
+     512,
+     512
+    ]
+   },
+   "crop_rect": [
+    0,
+    320,
+    512,
+    512
+   ],
+   "crop_path": "data/tone_screentone_s20_crop.png",
+   "mask_path": "data/tone_screentone_s20_mask.png",
+   "ink_px": 0,
+   "crop_size": [
+    512,
+    192
+   ],
+   "note": "screentone_s20.png rows 320:512, text-free dots; max ink component 29px"
+  },
+  {
+   "id": "tone_screentone_s80",
+   "type": "screentone",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-lama-untapped/work/inputs/screentone_s80.png",
+    "region": [
+     0,
+     0,
+     512,
+     150
+    ]
+   },
+   "crop_rect": [
+    0,
+    0,
+    512,
+    150
+   ],
+   "crop_path": "data/tone_screentone_s80_crop.png",
+   "mask_path": "data/tone_screentone_s80_mask.png",
+   "ink_px": 0,
+   "crop_size": [
+    512,
+    150
+   ],
+   "note": "screentone_s80.png rows 0:150, text-free dots; max ink component 29px"
+  },
+  {
+   "id": "tone_screentone_only",
+   "type": "screentone",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-lama-untapped/work/synth/screentone_only.png",
+    "region": [
+     100,
+     300,
+     700,
+     900
+    ]
+   },
+   "crop_rect": [
+    100,
+    300,
+    700,
+    900
+   ],
+   "crop_path": "data/tone_screentone_only_crop.png",
+   "mask_path": "data/tone_screentone_only_mask.png",
+   "ink_px": 0,
+   "crop_size": [
+    600,
+    600
+   ],
+   "note": "screentone_only.png crop 600x600, text-free by synth json (expected=[]); ink_frac=0.182 max_comp=15 n_comp=9499"
+  },
+  {
+   "id": "tone_lattice_only",
+   "type": "screentone",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-lama-untapped/work/synth/lattice_only.png",
+    "region": [
+     100,
+     300,
+     700,
+     900
+    ]
+   },
+   "crop_rect": [
+    100,
+    300,
+    700,
+    900
+   ],
+   "crop_path": "data/tone_lattice_only_crop.png",
+   "mask_path": "data/tone_lattice_only_mask.png",
+   "ink_px": 0,
+   "crop_size": [
+    600,
+    600
+   ],
+   "note": "lattice_only.png crop 600x600, text-free by synth json (expected=[]); ink_frac=0.208 max_comp=75034 n_comp=1"
+  },
+  {
+   "id": "control_flatwhite",
+   "type": "flatwhite",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-lama-untapped/work/inputs/flat_white_s40.png",
+    "region": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "crop_rect": [
+    0,
+    0,
+    512,
+    512
+   ],
+   "crop_path": "data/control_flatwhite_crop.png",
+   "mask_path": "data/control_flatwhite_mask.png",
+   "ink_px": 17149,
+   "crop_size": [
+    512,
+    512
+   ],
+   "note": "flat_white_s40.png, synthetic text on flat white (positive control)",
+   "subset": [
+    "control"
+   ]
+  },
+  {
+   "id": "flatwhite_s20",
+   "type": "flatwhite",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-lama-untapped/work/inputs/flat_white_s20.png",
+    "region": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "crop_rect": [
+    0,
+    0,
+    512,
+    512
+   ],
+   "crop_path": "data/flatwhite_s20_crop.png",
+   "mask_path": "data/flatwhite_s20_mask.png",
+   "ink_px": 4597,
+   "crop_size": [
+    512,
+    512
+   ],
+   "note": "flat_white_s20.png, synthetic text on flat white (positive control)"
+  },
+  {
+   "id": "flatwhite_s80",
+   "type": "flatwhite",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-lama-untapped/work/inputs/flat_white_s80.png",
+    "region": [
+     0,
+     0,
+     512,
+     512
+    ]
+   },
+   "crop_rect": [
+    0,
+    0,
+    512,
+    512
+   ],
+   "crop_path": "data/flatwhite_s80_crop.png",
+   "mask_path": "data/flatwhite_s80_mask.png",
+   "ink_px": 37850,
+   "crop_size": [
+    512,
+    512
+   ],
+   "note": "flat_white_s80.png, synthetic text on flat white (positive control)"
+  }
+ ],
+ "excluded": [
+  {
+   "id": "cha-029_2_small",
+   "reason": "ink_px=15 < 20 (ink rule finds no dark strokes)"
+  },
+  {
+   "id": "tone_real_page",
+   "reason": "no 256/384px patch passed dot-like filter (max comp <=100, n>=40, ink frac 0.03-0.6, no GT box within 8px) on any of the 24 eval pages, step 128"
+  }
+ ]
+}
