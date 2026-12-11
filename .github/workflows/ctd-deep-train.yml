@@ -1,0 +1,107 @@
+name: CTD deep-weight train
+
+# Worker B (ctd-deep-weights): targeted fine-tune / structural interventions
+# on the CTD seg model, CPU-only, free GitHub runner. Pattern: Hayai legs
+# (workflow_dispatch from a branch, torch CPU-only, 2 threads).
+# Base model is downloaded from the public release URL and md5-checked;
+# it is NOT stored in this repo. Training data (synthetic + real windows)
+# lives in ctd-deep/data/. Artifacts: checkpoint .pt + exported .onnx + logs.
+# Manual dispatch only; never runs on push/PR.
+
+on:
+  workflow_dispatch:
+    inputs:
+      variant:
+        description: "intervention: a=targeted FT, b=D4res-removed+retrain, c=reinit-dead-decoder, c2=reinit-E4res full FT, d=E1res learnable gate"
+        type: choice
+        options: [a, b, c, c2, d]
+        default: a
+      steps:
+        description: "fine-tune steps"
+        type: number
+        default: 600
+      seed:
+        description: "seed (0 = main run, 1 = replicate)"
+        type: number
+        default: 0
+      batch:
+        description: "batch size"
+        type: number
+        default: 4
+      lr:
+        description: "initial LR (cosine to lr_min)"
+        type: number
+        default: 0.0001
+
+env:
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ctd-deep-weights
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps (torch CPU-only)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install onnx onnxruntime numpy pillow opencv-python-headless
+          python -c "import torch; print('torch', torch.__version__, 'threads', torch.get_num_threads())"
+
+      - name: Fetch base CTD seg model (md5-checked)
+        run: |
+          mkdir -p ctd-deep/models
+          curl -sL -o ctd-deep/models/v1_baseline_copy.onnx \
+            https://github.com/tuantran00541-spec/manga-translator/releases/download/models-v1/ctd_seg.onnx
+          echo "aaa8af9ae07709082f54794b3d7a9918  ctd-deep/models/v1_baseline_copy.onnx" | md5sum -c -
+          ls -la ctd-deep/models/
+
+      - name: Rig smoke (import + load weights + 1 forward)
+        run: |
+          cd ctd-deep
+          python -c "
+          import torch, sys; sys.path.insert(0, 'rig')
+          from model import CTDSeg, load_onnx_weights
+          m = CTDSeg(); n,_,_ = load_onnx_weights(m, 'models/v1_baseline_copy.onnx')
+          m.eval()
+          with torch.no_grad():
+              y = m(torch.rand(1,3,256,256))
+          print('smoke ok: loaded', len(n), 'tensors; out', tuple(y.shape), 'range', float(y.min()), float(y.max()))
+          "
+
+      - name: Train
+        run: |
+          cd ctd-deep
+          python rig/train.py --variant ${{ inputs.variant }} --seed ${{ inputs.seed }} \
+            --steps ${{ inputs.steps }} --batch ${{ inputs.batch }} --lr ${{ inputs.lr }} \
+            --out runs/${{ inputs.variant }}_s${{ inputs.seed }} --threads 2
+
+      - name: Export ONNX
+        run: |
+          cd ctd-deep
+          LAST=runs/${{ inputs.variant }}_s${{ inputs.seed }}/${{ inputs.variant }}_step${{ inputs.steps }}.pt
+          test -f "$LAST" || { echo "missing $LAST"; ls runs/${{ inputs.variant }}_s${{ inputs.seed }}/; exit 1; }
+          echo "exporting $LAST"
+          python rig/export_onnx.py --ckpt "$LAST" \
+            --out models/${{ inputs.variant }}_s${{ inputs.seed }}.onnx
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctd-${{ inputs.variant }}-s${{ inputs.seed }}
+          path: |
+            ctd-deep/runs/${{ inputs.variant }}_s${{ inputs.seed }}/
+            ctd-deep/models/${{ inputs.variant }}_s${{ inputs.seed }}.onnx
+            ctd-deep/models/${{ inputs.variant }}_s${{ inputs.seed }}.json
+          retention-days: 30

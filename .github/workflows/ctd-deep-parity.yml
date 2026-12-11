@@ -1,0 +1,53 @@
+name: CTD parity check
+
+# Worker B (ctd-deep-weights), step-0 gate: PyTorch reimplementation vs ONNX
+# on the 54-sample test set. Manual dispatch only; never runs on push/PR.
+# Fails the job if worst max abs diff > 1e-4 (no training may start then).
+
+on:
+  workflow_dispatch: {}
+
+env:
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ctd-deep-weights
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps (torch CPU-only)
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install onnx onnxruntime numpy pillow opencv-python-headless
+
+      - name: Fetch base CTD seg model (md5-checked)
+        run: |
+          mkdir -p ctd-deep/models
+          curl -sL -o ctd-deep/models/v1_baseline_copy.onnx \
+            https://github.com/tuantran00541-spec/manga-translator/releases/download/models-v1/ctd_seg.onnx
+          echo "aaa8af9ae07709082f54794b3d7a9918  ctd-deep/models/v1_baseline_copy.onnx" | md5sum -c -
+
+      - name: Parity check (54 samples, 2 scales)
+        run: |
+          cd ctd-deep
+          CTD_EVAL_BASE=data/eval54 CTD_ONNX=models/v1_baseline_copy.onnx \
+            CTD_OUT=parity.json python rig/parity_check.py
+
+      - name: Upload parity result
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctd-parity
+          path: ctd-deep/parity.json
+          retention-days: 30
