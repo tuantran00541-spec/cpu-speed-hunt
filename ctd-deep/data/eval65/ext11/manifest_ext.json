@@ -1,0 +1,330 @@
+{
+ "name": "ctd-apply-ext-v1",
+ "entries": [
+  {
+   "id": "chc-014_5_single_x",
+   "type": "single",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-014.webp",
+    "gt_box": [
+     0,
+     3100,
+     75,
+     3140
+    ],
+    "gt_index": 5,
+    "gt_type": "single"
+   },
+   "crop_rect": [
+    0,
+    3090,
+    85,
+    3150
+   ],
+   "crop_path": "data_ext/chc-014_5_single_x_crop.png",
+   "mask_path": "data_ext/chc-014_5_single_x_mask.png",
+   "ink_px": 674,
+   "crop_size": [
+    85,
+    60
+   ],
+   "note": "partially visible yellow evidence marker"
+  },
+  {
+   "id": "chc-014_14_single_x",
+   "type": "single",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-014.webp",
+    "gt_box": [
+     455,
+     10350,
+     505,
+     10400
+    ],
+    "gt_index": 14,
+    "gt_type": "single"
+   },
+   "crop_rect": [
+    443,
+    10338,
+    517,
+    10412
+   ],
+   "crop_path": "data_ext/chc-014_14_single_x_crop.png",
+   "mask_path": "data_ext/chc-014_14_single_x_mask.png",
+   "ink_px": 785,
+   "crop_size": [
+    74,
+    74
+   ],
+   "note": "yellow evidence marker 1"
+  },
+  {
+   "id": "surv-006_27_single_x",
+   "type": "single",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-006.webp",
+    "gt_box": [
+     270,
+     9000,
+     360,
+     9120
+    ],
+    "gt_index": 27,
+    "gt_type": "single"
+   },
+   "crop_rect": [
+    240,
+    8970,
+    390,
+    9150
+   ],
+   "crop_path": "data_ext/surv-006_27_single_x_crop.png",
+   "mask_path": "data_ext/surv-006_27_single_x_mask.png",
+   "ink_px": 3720,
+   "crop_size": [
+    150,
+    180
+   ],
+   "note": "single digit on palm"
+  },
+  {
+   "id": "cha-012_0_sfx_x",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-012.webp",
+    "gt_box": [
+     395,
+     300,
+     785,
+     555
+    ],
+    "gt_index": 0,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    332,
+    237,
+    848,
+    618
+   ],
+   "crop_path": "data_ext/cha-012_0_sfx_x_crop.png",
+   "mask_path": "data_ext/cha-012_0_sfx_x_mask.png",
+   "ink_px": 46420,
+   "crop_size": [
+    516,
+    381
+   ],
+   "note": "large Korean SFX h=255"
+  },
+  {
+   "id": "cha-012_3_sfx_x",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-012.webp",
+    "gt_box": [
+     595,
+     1350,
+     705,
+     1480
+    ],
+    "gt_index": 3,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    563,
+    1318,
+    737,
+    1512
+   ],
+   "crop_path": "data_ext/cha-012_3_sfx_x_crop.png",
+   "mask_path": "data_ext/cha-012_3_sfx_x_mask.png",
+   "ink_px": 4348,
+   "crop_size": [
+    174,
+    194
+   ],
+   "note": "Korean SFX h=130"
+  },
+  {
+   "id": "chc-003_2_sfx_x",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-003.webp",
+    "gt_box": [
+     75,
+     590,
+     400,
+     940
+    ],
+    "gt_index": 2,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    0,
+    503,
+    487,
+    1027
+   ],
+   "crop_path": "data_ext/chc-003_2_sfx_x_crop.png",
+   "mask_path": "data_ext/chc-003_2_sfx_x_mask.png",
+   "ink_px": 31177,
+   "crop_size": [
+    487,
+    524
+   ],
+   "note": "large Korean SFX with glow outline h=350"
+  },
+  {
+   "id": "chc-007_5_sfx_x",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-007.webp",
+    "gt_box": [
+     190,
+     4000,
+     470,
+     4580
+    ],
+    "gt_index": 5,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    45,
+    3855,
+    615,
+    4725
+   ],
+   "crop_path": "data_ext/chc-007_5_sfx_x_crop.png",
+   "mask_path": "data_ext/chc-007_5_sfx_x_mask.png",
+   "ink_px": 73085,
+   "crop_size": [
+    570,
+    870
+   ],
+   "note": "ROOOAR in shout bubble h=580"
+  },
+  {
+   "id": "chc-011_0_sfx_x",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/chc-011.webp",
+    "gt_box": [
+     320,
+     100,
+     660,
+     1230
+    ],
+    "gt_index": 0,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    38,
+    0,
+    900,
+    1512
+   ],
+   "crop_path": "data_ext/chc-011_0_sfx_x_crop.png",
+   "mask_path": "data_ext/chc-011_0_sfx_x_mask.png",
+   "ink_px": 166447,
+   "crop_size": [
+    862,
+    1512
+   ],
+   "note": "ROOOAR gold in shout bubble h=1130"
+  },
+  {
+   "id": "surv-002_19_sfx_x",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-002.webp",
+    "gt_box": [
+     90,
+     8020,
+     250,
+     8440
+    ],
+    "gt_index": 19,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    0,
+    7915,
+    355,
+    8545
+   ],
+   "crop_path": "data_ext/surv-002_19_sfx_x_crop.png",
+   "mask_path": "data_ext/surv-002_19_sfx_x_mask.png",
+   "ink_px": 18034,
+   "crop_size": [
+    355,
+    630
+   ],
+   "note": "glowing blue vertical katakana SFX"
+  },
+  {
+   "id": "surv-009_5_sfx_x",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/surv-009.webp",
+    "gt_box": [
+     200,
+     7000,
+     540,
+     7680
+    ],
+    "gt_index": 5,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    30,
+    6830,
+    710,
+    7850
+   ],
+   "crop_path": "data_ext/surv-009_5_sfx_x_crop.png",
+   "mask_path": "data_ext/surv-009_5_sfx_x_mask.png",
+   "ink_px": 112513,
+   "crop_size": [
+    680,
+    1020
+   ],
+   "note": "large pink glowing vertical SFX h=680"
+  },
+  {
+   "id": "cha-018_2_sfx_x",
+   "type": "sfx",
+   "source": {
+    "file": "/home/hatch/workspace/kiuyha-recall-audit/pages/cha-018.webp",
+    "gt_box": [
+     20,
+     465,
+     200,
+     560
+    ],
+    "gt_index": 2,
+    "gt_type": "sfx"
+   },
+   "crop_rect": [
+    0,
+    442,
+    223,
+    583
+   ],
+   "crop_path": "data_ext/cha-018_2_sfx_x_crop.png",
+   "mask_path": "data_ext/cha-018_2_sfx_x_mask.png",
+   "ink_px": 7588,
+   "crop_size": [
+    223,
+    141
+   ],
+   "note": "Korean SFX h=95"
+  }
+ ],
+ "excluded": [
+  [
+   "chc-014_12_single_x",
+   "ink_px=3 < 20"
+  ]
+ ]
+}
