@@ -39,7 +39,7 @@ jobs:
         include:
           - arm: scorebranch
             freeze: 23
-            lr0: 0.001
+            lr0: 0.0005
           - arm: sppfcut
             freeze: 9
             lr0: 0.0005
