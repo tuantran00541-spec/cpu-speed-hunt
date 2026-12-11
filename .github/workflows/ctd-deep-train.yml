@@ -14,7 +14,7 @@ on:
       variant:
         description: "intervention: a=targeted FT, b=D4res-removed+retrain, c=reinit-dead-decoder, c2=reinit-E4res full FT, d=E1res learnable gate"
         type: choice
-        options: [a, b, c, c2, d]
+        options: [a, b, c, c2, d, e]
         default: a
       steps:
         description: "fine-tune steps"

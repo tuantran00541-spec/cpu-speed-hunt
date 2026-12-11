@@ -232,6 +232,11 @@ def reinit_e4res(model):
 
 
 def build_model(variant, init_onnx=V1):
+    if variant == "e":
+        from prune import build_pruned
+        model, info = build_pruned(init_onnx)
+        print("prune widths:", info["widths"], flush=True)
+        return model
     if variant == "b":
         model = CTDSeg(d4res=False)
     elif variant == "d":
@@ -262,7 +267,7 @@ def set_trainable(model, variant):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--variant", required=True, choices=["a", "b", "c", "c2", "d"])
+    ap.add_argument("--variant", required=True, choices=["a", "b", "c", "c2", "d", "e"])
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=600)
     ap.add_argument("--batch", type=int, default=4)
@@ -329,7 +334,8 @@ def main():
                 torch.save({"state_dict": model.state_dict(), "variant": args.variant,
                             "seed": args.seed, "step": step,
                             "config": {"d4res": args.variant != "b",
-                                       "e1_gate": args.variant == "d"}},
+                                       "e1_gate": args.variant == "d",
+                                       "up_widths": list(model.up_widths)}},
                            ck)
                 print("saved", ck, flush=True)
     print(f"DONE variant {args.variant} steps={args.steps} wall={time.perf_counter()-t0:.0f}s", flush=True)

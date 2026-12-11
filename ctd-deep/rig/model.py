@@ -81,13 +81,16 @@ class UpConv(nn.Module):
 
 
 class CTDSeg(nn.Module):
-    def __init__(self, d4res=True, e1_gate=False):
+    def __init__(self, d4res=True, e1_gate=False, up_widths=(256, 256, 256)):
         """d4res=False: D4 residual branch (c433/c435) structurally removed.
         e1_gate=True: learnable per-channel gate on the E1res bottleneck output
-        (replaces the fixed Add15 with Mul8 + gate*Mul14)."""
+        (replaces the fixed Add15 with Mul8 + gate*Mul14).
+        up_widths: post-pixel-shuffle widths of up1/up2/up3 (variant e prune;
+        default 256 = original). Merge convs shrink accordingly."""
         super().__init__()
         self.d4res = d4res
         self.e1_gate = e1_gate
+        self.up_widths = tuple(up_widths)
         # --- encoder ---
         self.c0 = CSiLU(3, 32, 6, s=2, p=2)
         self.c3 = CSiLU(32, 64, 3, s=2, p=1)
@@ -134,23 +137,24 @@ class CTDSeg(nn.Module):
         self.c374 = CLReLU(512, 256, 1)
         self.c377 = CLReLU(512, 512, 1)
         # --- decoder ---
-        self.up1 = UpConv(512, 1024)
-        self.c383 = CLReLU(768, 256, 1)
+        w1, w2, w3 = self.up_widths
+        self.up1 = UpConv(512, 4 * w1)
+        self.c383 = CLReLU(512 + w1, 256, 1)
         self.c385 = CLReLU(256, 256, 1)
         self.c387 = CLReLU(256, 256, 3, p=1)
-        self.c390 = CLReLU(768, 256, 1)
+        self.c390 = CLReLU(512 + w1, 256, 1)
         self.c393 = CLReLU(512, 512, 1)
-        self.up2 = UpConv(512, 1024)
-        self.c399 = CLReLU(512, 256, 1)
+        self.up2 = UpConv(512, 4 * w2)
+        self.c399 = CLReLU(256 + w2, 256, 1)
         self.c401 = CLReLU(256, 256, 1)
         self.c403 = CLReLU(256, 256, 3, p=1)
-        self.c406 = CLReLU(512, 256, 1)
+        self.c406 = CLReLU(256 + w2, 256, 1)
         self.c409 = CLReLU(512, 512, 1)
-        self.up3 = UpConv(512, 1024)
-        self.c415 = CLReLU(384, 128, 1)
+        self.up3 = UpConv(512, 4 * w3)
+        self.c415 = CLReLU(128 + w3, 128, 1)
         self.c417 = CLReLU(128, 128, 1)
         self.c419 = CLReLU(128, 128, 3, p=1)
-        self.c422 = CLReLU(384, 128, 1)
+        self.c422 = CLReLU(128 + w3, 128, 1)
         self.c425 = CLReLU(256, 256, 1)
         self.up4 = UpConv(256, 512)
         self.c431 = CLReLU(192, 64, 1)
