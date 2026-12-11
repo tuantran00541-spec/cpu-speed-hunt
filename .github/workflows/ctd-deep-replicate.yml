@@ -1,0 +1,116 @@
+name: CTD deep-weight replicate eval (A seed1)
+
+# Worker B: eval the seed-1 replication of variant a (targeted FT):
+# raw+app on the 65 set, raw on held-out 42, plus A_FT(seed0) prob maps
+# on held-out 42 for gate validation + FP-area measurement.
+# Manual dispatch only.
+
+on:
+  workflow_dispatch:
+    inputs:
+      a1_run:
+        description: "train run id for variant a seed 1"
+        type: number
+        default: 48737779239
+      a0_run:
+        description: "train run id for variant a seed 0"
+        type: number
+        default: 48725742650
+
+env:
+  OMP_NUM_THREADS: "2"
+  MKL_NUM_THREADS: "2"
+  OPENBLAS_NUM_THREADS: "2"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  replicate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ctd-deep-weights
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install onnxruntime numpy pillow opencv-python-headless
+
+      - name: Fetch models (V1 release + A seed0/seed1 artifacts)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          A1_RUN: ${{ inputs.a1_run }}
+          A0_RUN: ${{ inputs.a0_run }}
+        run: |
+          mkdir -p eval_models
+          curl -sL -o eval_models/v1_baseline.onnx \
+            https://github.com/tuantran00541-spec/manga-translator/releases/download/models-v1/ctd_seg.onnx
+          echo "aaa8af9ae07709082f54794b3d7a9918  eval_models/v1_baseline.onnx" | md5sum -c -
+          cd ctd-deep
+          python - <<'EOF'
+          import json, os, subprocess, zipfile
+          from pathlib import Path
+          jobs = [("A_FT_S1", os.environ["A1_RUN"], "models/a_s1.onnx"),
+                  ("A_FT", os.environ["A0_RUN"], "models/a_s0.onnx")]
+          for key, run_id, inner in jobs:
+              arts = json.loads(subprocess.check_output(
+                  ["gh", "api", f"repos/tuantran00541-spec/cpu-speed-hunt/actions/runs/{run_id}/artifacts"],
+                  text=True))["artifacts"]
+              art = arts[0]
+              subprocess.check_call(["curl", "-sL", "-H", f"Authorization: Bearer {os.environ['GH_TOKEN']}",
+                                     "-o", f"/tmp/{key}.zip", art["archive_download_url"]])
+              with zipfile.ZipFile(f"/tmp/{key}.zip") as z:
+                  z.extract(inner, "/tmp")
+              Path(f"../eval_models/{key}.onnx").write_bytes(Path(f"/tmp/{inner}").read_bytes())
+              print(key, "ok")
+          EOF
+          md5sum ../eval_models/*.onnx
+
+      - name: Raw eval 65 (V1, A seed1)
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/eval65/orig54 CTD_WORK=data/eval65/ext11 \
+            python eval/eval_raw.py \
+            --variants V1=../eval_models/v1_baseline.onnx A_FT_S1=../eval_models/A_FT_S1.onnx \
+            --out eval_raw_s1.json
+
+      - name: Raw eval held-out 42 (V1, A seed1)
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/heldout42 CTD_WORK=data/heldout42/ext11 \
+            python eval/eval_raw.py \
+            --variants V1=../eval_models/v1_baseline.onnx A_FT_S1=../eval_models/A_FT_S1.onnx \
+            --out eval_raw_heldout42_s1.json
+
+      - name: App eval 65 (V1, A seed1)
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/eval65/orig54 CTD_WORK=data/eval65/ext11 \
+          CTD_PAGE_DIR=data/eval65/pages MANGA_MAIN=app_vendor \
+            python eval/eval_app.py \
+            --variants V1=../eval_models/v1_baseline.onnx A_FT_S1=../eval_models/A_FT_S1.onnx \
+            --out eval_app_s1.json
+
+      - name: Dump A_FT(seed0) prob maps on held-out 42
+        run: |
+          cd ctd-deep
+          CTD_TEST=data/heldout42 CTD_WORK=data/heldout42/ext11 \
+            python eval/dump_prob_maps.py --onnx ../eval_models/A_FT.onnx \
+            --out maps_heldout42_A_FT.npz
+          ls -la maps_heldout42_A_FT.npz
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: ctd-replicate-s1
+          path: |
+            ctd-deep/eval_raw_s1.json
+            ctd-deep/eval_raw_heldout42_s1.json
+            ctd-deep/eval_app_s1.json
+            ctd-deep/maps_heldout42_A_FT.npz
+          retention-days: 30
