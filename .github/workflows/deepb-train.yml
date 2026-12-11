@@ -20,10 +20,8 @@ on:
         description: "ultralytics time cap, hours"
         type: number
         default: 2.0
-      arms:
-        description: "comma-separated arms to run"
-        type: string
-        default: "scorebranch,sppfcut"
+      # All 4 matrix arms run on every dispatch (parallel free runners);
+      # no per-arm filter (job-level `if` cannot use the matrix context).
 
 permissions:
   contents: read
@@ -51,7 +49,6 @@ jobs:
           - arm: p5reinit
             freeze: 10
             lr0: 0.0005
-    if: contains(inputs.arms, matrix.arm)
     steps:
       - uses: actions/checkout@v4
         with:
