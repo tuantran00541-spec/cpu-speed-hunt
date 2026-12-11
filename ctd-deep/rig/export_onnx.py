@@ -49,8 +49,10 @@ def main():
     x = torch.from_numpy(rng.rand(1, 3, 256, 256).astype(np.float32))
     with torch.no_grad():
         ref = model(x).numpy()
+    # Legacy TorchScript exporter (dynamo=False): the dynamo path needs
+    # onnxscript, which is not installed on the GH runner.
     torch.onnx.export(model, x, str(out), input_names=["images"],
-                      output_names=["seg"], opset_version=17,
+                      output_names=["seg"], opset_version=17, dynamo=False,
                       dynamic_axes={"images": {2: "h", 3: "w"}, "seg": {2: "h", 3: "w"}})
     import onnx
     import onnxruntime as ort
